@@ -1,0 +1,9 @@
+{
+  "tailwindCSS.experimental.configFile": "tailwind.css",
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "editor.quickSuggestions": {
+    "strings": "on"
+  }
+}
