@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Link Shelf</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Pretendard 웹폰트 (책등 글씨용, 굵기별로 필요한 것만 받아옴) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     /* 스크롤바를 모든 곳(페이지·책 목록 등)에서 숨김. 스크롤 동작은 그대로
        scrollbar-width: Firefox·최신 Chrome/Edge/Safari, ::-webkit-scrollbar: 그 밖의 WebKit·Blink(모바일 포함) */
@@ -14,14 +16,31 @@
     *::-webkit-scrollbar {
       display: none;
     }
+
+    /* 책등: 평소엔 흰색 사각형(필터로 이미지를 흰색으로 칠함, 모양·크기는 이미지 그대로)
+       마우스를 올리거나 선택된 책(aria-current)일 때만 실제 이미지가 보임 */
+    #book-list img {
+      filter: brightness(0) invert(1);
+    }
+    #book-list li:hover img,
+    #book-list li[aria-current="true"] img {
+      filter: none;
+    }
+    /* 책등 글씨: Pretendard Bold(700) */
+    .spine-text {
+      font-family: "Pretendard", sans-serif;
+      font-weight: 700;
+    }
+    /* 책등 글씨는 흰 박스일 때만 보이고, 실제 이미지가 보일 땐 숨김 */
+    #book-list li:hover .spine-text,
+    #book-list li[aria-current="true"] .spine-text {
+      display: none;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-white text-black leading-normal">
 
-  <!-- 헤더: 내용은 나중에 채움, 지금은 높이 150px 회색 배경만 -->
-  <header class="h-[150px] shrink-0 bg-gray-200"></header>
-
-  <main class="flex-1 w-full max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-[200px_500px_1fr] gap-2">
+  <main class="flex-1 w-full max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-[200px_550px_1fr] gap-2">
     <!-- 맨 왼쪽: 추가 사이드바 (내용은 나중에 채움, 지금은 200px 회색 배경만)
          책 목록처럼 화면 높이로 고정, 좁은 화면(md 미만)에서는 숨김 -->
     <aside class="hidden md:block md:sticky md:top-0 md:h-screen bg-gray-100"></aside>
@@ -29,7 +48,7 @@
     <!-- 왼쪽: 사이드바 목록 (박스는 script.js가 #book-item 템플릿으로 만듦)
          화면 높이로 고정하고 이 영역 안에서만 스크롤 -->
     <aside class="h-[70vh] overflow-y-auto py-4 md:sticky md:top-0 md:h-screen bg-gray-100">
-      <ul id="book-list" class="w-fit mx-auto space-y-1"></ul> <!-- 목록은 aside 안 가운데 -->
+      <ul id="book-list" class="w-fit mx-auto space-y-2"></ul> <!-- 목록은 aside 안 가운데 -->
     </aside>
 
     <!-- 오른쪽: 상세 내용 (목록에서 책을 클릭하면 script.js가 채움) -->
@@ -51,12 +70,22 @@
   </main>
 
   <!-- 목록 항목 템플릿: li 안에 책등 이미지
-       li 가로 = 257mm × 1.8px = 462.6px 고정 (모든 책 동일)
-       이미지는 li 너비에 맞추고(w-full) 세로는 이미지 비율대로, 오른쪽에 붙음(ml-auto)
-       짧은 책(spineLength)은 script.js가 이미지 너비를 줄임 → 왼쪽이 빔 -->
+       li 가로 = 257mm × 2px = 514px 고정 (모든 책 동일)
+       div(책등 틀)는 li 너비에 맞추고 오른쪽에 붙음(ml-auto), 세로는 이미지 비율대로
+       세로(h)가 257mm보다 짧은 책은 script.js가 div 너비를 h 비율로 줄임 → 왼쪽이 빔
+       span(책등 글씨)은 흰 박스 위에 겹쳐 씀, script.js가 채움 (왼쪽 여백 px-4 16px, 세로 가운데)
+       제목(spine-title, 또는 spineText): text-lg 18px, 굵기는 .spine-text(700)
+       저자(spine-author): 제목 오른쪽에 ml-7(28px) 띄움, text-[10px]
+         = 이름(spine-author-name, font-medium 500) + "지음"(spine-author-role, font-light 300) -->
   <template id="book-item">
-    <li class="w-[462.6px] cursor-pointer">
-      <img class="block w-full ml-auto" alt="">
+    <li class="w-[514px] cursor-pointer">
+      <div class="relative ml-auto">
+        <img class="block w-full" alt="">
+        <span class="spine-text absolute inset-0 flex items-center px-4 text-lg leading-none text-black whitespace-nowrap overflow-hidden">
+          <span class="spine-title"></span>
+          <span class="spine-author ml-7 text-[10px]"><span class="spine-author-name font-medium"></span> <span class="spine-author-role font-light">지음</span></span>
+        </span>
+      </div>
     </li>
   </template>
 
