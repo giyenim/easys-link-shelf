@@ -30,7 +30,7 @@
     /* 선택된 책등 오른쪽 >>> (icons/chevrons-tight.svg, 가로 = >>> 잉크 폭, ellipsis-tight.svg와 같은 상자라 바꿔 써도 됨)
        화살표 자리(--arrow-space) = 간격 + 아이콘 폭 + 간격 → 책등 끝~아이콘, 아이콘~상세 섹션 시작이 정확히 같음
        세로는 >>> 잉크가 책등(li) 가운데 — 상자 안에서 꺾쇠가 위쪽에 있어서(상자는 ... 아래끝까지)
-       상자 높이의 5.762%(35.1/609.2)만큼 내려 보정. 색은 color(지금 검은색) */
+       상자 높이의 5.762%(35.1/609.2)만큼 내려 보정. 색은 color(로고 빨간색 #d4141f) */
     :root {
       --arrow-space: 56px;  /* 책등 오른쪽 끝 ~ 상세 섹션 시작 */
       --arrow-width: 24px;  /* >>> 가로 (세로는 비율대로 1439:609.2) */
@@ -44,7 +44,7 @@
       aspect-ratio: 1439 / 609.2;
       transform: translateY(calc(-50% + 5.762%));
       background: currentColor;
-      color: #000;
+      color: #d4141f; /* 이지스퍼블리싱 로고 색 (logo/이지스퍼블리싱_로고_컬러.png) */
       mask: url(icons/chevrons-tight.svg) center / contain no-repeat;
       -webkit-mask: url(icons/chevrons-tight.svg) center / contain no-repeat;
     }
@@ -92,7 +92,7 @@
     </aside>
 
     <!-- 오른쪽: 상세 내용 (목록에서 책을 클릭하면 script.js가 채움) -->
-    <section class="p-6 bg-[#eee]">
+    <section class="py-4 bg-[#eee]">
       <p id="detail-empty" class="text-gray-500">왼쪽 목록에서 책을 선택하세요.</p>
 
       <article id="detail" class="flex flex-col gap-6 sm:flex-row" hidden>
