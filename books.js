@@ -17,19 +17,27 @@ const BOOKS = [
     image: "https://www.easyspub.co.kr/upload/BOOK/925/20261123110123491005S.png",
     links: [
       {
-        title: "실습 파일 및 정오표",
+        title: "실습 파일",
         body: `
-        <b>ㆍ실습 파일 제공</b><br>
         실습 파일을 내려받거나 실습 결과물을 확인할 수 있습니다. <a href="https://drive.google.com/drive/u/0/folders/1loFTvPFFm8CJzKa1PK1_GuNTvt2Wnrgm?lfhs=2">(클릭)</a><br>
         ** 파일을 사용하는 데 불편함이 있으시다면 다음 메일로 연락 주세요 :)<br>
-        esuuu729@easyspub.co.kr<br><br>
-        <b> ㆍ예제 프롬프트 링크</b><br>
+        esuuu729@easyspub.co.kr
+        `,
+      },
+      {
+        title: "예제 프롬프트 링크",
+        body: `
         실습에 사용된 프롬프트를 복사해서 사용하고 싶다면<br>
-        다음 시트에서 각 링크에 접속하세요. <a href="https://docs.google.com/spreadsheets/d/1AZh_6GuPFJv8R-g8TvDlsOEgVgG9x0f1/edit?gid=1883097617#gid=1883097617">(클릭)</a><br><br>
-        <b>ㆍ정오표</b><br>
+        다음 시트에서 각 링크에 접속하세요. <a href="https://docs.google.com/spreadsheets/d/1AZh_6GuPFJv8R-g8TvDlsOEgVgG9x0f1/edit?gid=1883097617#gid=1883097617">(클릭)</a>
+        `,
+      },
+      {
+        title: "정오표",
+        body: `
         내용 오류로 불편을 끼쳐드려 죄송합니다.<br>
         《된다! AI 만능 엑셀》의 정오표에서 내용을 확인해 주세요. <a href="https://docs.google.com/spreadsheets/d/1j_DNpq3UM9PnPENY4JCTOIQ8lXRg0_m92edQeU5KOPc/edit">(클릭)</a><br>
-        혹 발견하셔서 위의 메일로 알려 주시면 더 좋은 책을 만드는 데 활용하겠습니다!
+        혹 발견하셔서 다음 메일로 알려 주시면 더 좋은 책을 만드는 데 활용하겠습니다!<br>
+        esuuu729@easyspub.co.kr
         `,
       },
     ],
@@ -67,7 +75,6 @@ const BOOKS = [
       {
         title: "정오표",
         body: `
-        [정오표]<br><br>
         <a href="https://docs.google.com/spreadsheets/d/13OUsm6bJl8UdooK15DdbdmvMd5s4uEucJxQh5qEUoLA/edit?gid=0#gid=0">[정오표 바로가기]</a><br><br>
         책에서 오탈자를 발견하면 먼저 정오표를 살펴봐 주세요.<br>
         정오표에 오탈자가 없다면 메일로 제보 부탁드립니다.<br><br>
@@ -83,18 +90,30 @@ const BOOKS = [
     image: "https://www.easyspub.co.kr/upload/BOOK/910/20261016092849056469S.png",
     links: [
       {
-        title: "실습 안내",
+        title: "실습 파일",
         body: `
-        <b>1. 실습 파일</b><br>
         노션 템플릿, 프롬프트 모음 등 책에서 다루는 실습 자료를 확인하세요.<br>
-        <a href="http://joo.is/된다활용백과"><b>[실습 파일 확인하기]</b></a><br><br>
-        <b>2. 초판 보너스! 부록 PDF</b><br>
+        <a href="http://joo.is/된다활용백과">[실습 파일 확인하기]</a>
+        `,
+      },
+      {
+        title: "초판 보너스! 특별 부록 PDF",
+        body: `
         한글 문서 작업이 빨라지는 치트키를 확인하세요.<br>
-        <a href="https://drive.google.com/file/d/1-o9fcdLox-u0-eVTI6mg8K8KZ5wVB1jo/view?usp=drive_link"><b>[부록 PDF 확인하기]</b></a><br><br>
-        <b>3. 교사 오픈카톡방</b><br>
+        <a href="https://drive.google.com/file/d/1-o9fcdLox-u0-eVTI6mg8K8KZ5wVB1jo/view?usp=drive_link">[부록 PDF 확인하기]</a>
+        `,
+      },
+      {
+        title: "교사 오픈카톡방",
+        body: `
         AI와 에듀테크 관련 소식과 화면 업데이트 소식을 만나 보세요.<br>
-        <a href="https://open.kakao.com/o/pacxfPOi"><b>[오픈카톡방 입장하기]</b></a><br>
-        <a href="http://joo.is/된다활용백과업데이트"><b>[업데이트 안내판 확인하기]</b></a>
+        <a href="https://open.kakao.com/o/pacxfPOi">[오픈카톡방 입장하기]</a>
+        `,
+      },
+      {
+        title: "업데이트 안내판",
+        body: `
+        <a href="http://joo.is/된다활용백과업데이트">[업데이트 안내판 확인하기]</a>
         `,
       },
     ],
