@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     detail.thickness.textContent = `${book.t}mm`;
   }
 
-  const items = []; // [book, li] — 시리즈 필터용
+  const items = []; // [book, li] — 시리즈·검색 필터용
 
   for (const book of BOOKS) {
     const item = template.content.cloneNode(true);
@@ -116,20 +116,39 @@ document.addEventListener("DOMContentLoaded", () => {
     list.append(item);
   }
 
+  // 목록 거르기: 선택된 시리즈 AND 검색어 (둘 다 맞는 책만 보임)
+  const search = document.getElementById("search");
+  let currentSeries = "all";
+  // 대소문자·띄어쓰기 무시 (예: "doit" → "Do it!" 책들)
+  const normalize = (text) => text.toLowerCase().replace(/\s+/g, "");
+
+  function applyFilter() {
+    const query = normalize(search.value);
+    for (const [book, li] of items) {
+      const inSeries = currentSeries === "all" || book.series.includes(currentSeries);
+      const matches = !query || normalize(`${book.title} ${book.author}`).includes(query);
+      li.hidden = !(inSeries && matches);
+    }
+  }
+
+  // 검색: 입력할 때마다 바로 거름 (제목·저자)
+  search.addEventListener("input", applyFilter);
+
   // 시리즈 로고를 누르면 그 시리즈 책만 보이게
   for (const button of document.querySelectorAll("[data-series]")) {
     button.addEventListener("click", () => {
       // 선택된 시리즈 표시(aria-current → 오른쪽 >>>), 전체(이지스퍼블리싱)는 시작 화면이라 표시 안 함
       document.querySelector('[data-series][aria-current="true"]')?.removeAttribute("aria-current");
-      const series = button.dataset.series; // "all"이면 전체
-      if (series !== "all") button.setAttribute("aria-current", "true");
+      currentSeries = button.dataset.series; // "all"이면 전체
+      if (currentSeries !== "all") button.setAttribute("aria-current", "true");
       else {
-        // 전체 = 첫 화면: 선택된 책도 풀고 상세는 안내 문구로
+        // 전체 = 첫 화면: 선택된 책·검색어도 풀고 상세는 안내 문구로
         list.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
+        search.value = "";
         detail.empty.hidden = false;
         detail.root.hidden = true;
       }
-      for (const [book, li] of items) li.hidden = series !== "all" && !book.series.includes(series);
+      applyFilter();
     });
   }
 });

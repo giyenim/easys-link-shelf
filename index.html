@@ -110,14 +110,14 @@
     <!-- 책 목록 (script.js가 채움) -->
     <aside class="h-[70vh] overflow-y-auto pb-4 pr-(--arrow-space) md:sticky md:top-0 md:h-screen bg-[#eee]">
       <div class="h-[200px]"></div>
-      <ul id="book-list" class="w-fit space-y-2"></ul>
+      <ul id="book-list" class="w-[514px] space-y-2"></ul> <!-- 폭 고정: 검색 결과가 없어도 칸 유지 -->
     </aside>
 
     <!-- 상세 (script.js가 채움) -->
     <section class="pb-4 bg-[#eee]">
       <div class="h-[200px] flex items-center gap-14">
         <img src="logo/링크도서관.png" alt="링크도서관" class="w-[142px]">
-        <!-- 검색창 (동작은 아직): 밑줄까지 간격 = label pb-*, 글자 크기 = input text-* -->
+        <!-- 검색창 (제목·저자, script.js): 밑줄까지 간격 = label pb-*, 글자 크기 = input text-* -->
         <label class="w-45 h-9 flex flex-col justify-end px-1 border-b-2 border-black">
           <span class="flex items-center">
             <input id="search" type="search" spellcheck="false" aria-label="책 검색"
