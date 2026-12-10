@@ -49,26 +49,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const list = document.getElementById("book-list");
   const template = document.getElementById("book-item");
 
-  const detail = {
-    empty: document.getElementById("detail-empty"),
-    root: document.getElementById("detail"),
-    cover: document.getElementById("detail-cover"),
-    title: document.getElementById("detail-title"),
-    author: document.getElementById("detail-author"),
-    size: document.getElementById("detail-size"),
-    thickness: document.getElementById("detail-thickness"),
-  };
-
-  // 오른쪽에 책 내용 표시
+  // 책별 상세(index.html .book-detail): 누른 책의 것만 보이고, 없으면 모두 숨김
+  const details = document.querySelectorAll(".book-detail");
   function showDetail(book) {
-    detail.empty.hidden = true;
-    detail.root.hidden = false;
-    detail.cover.src = bookFile(book, book.front ?? "앞.jpg");
-    detail.cover.alt = `${book.title} 앞표지`;
-    detail.title.textContent = book.title;
-    detail.author.textContent = book.author;
-    detail.size.textContent = `${book.w} × ${book.h}mm`;
-    detail.thickness.textContent = `${book.t}mm`;
+    for (const detail of details) detail.hidden = detail.dataset.book !== book?.title;
   }
 
   const items = []; // [book, li] — 시리즈·검색 필터용
@@ -105,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (authorEnd === -1) item.querySelector(".spine-author-role").remove();
 
-    // 클릭하면 선택된 책으로 표시(aria-current)하고 오른쪽에 내용 표시
+    // 클릭하면 선택된 책으로 표시(aria-current)하고 그 책 상세 보이기
     li.addEventListener("click", () => {
       list.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
       li.setAttribute("aria-current", "true");
@@ -142,11 +126,10 @@ document.addEventListener("DOMContentLoaded", () => {
       currentSeries = button.dataset.series; // "all"이면 전체
       if (currentSeries !== "all") button.setAttribute("aria-current", "true");
       else {
-        // 전체 = 첫 화면: 선택된 책·검색어도 풀고 상세는 안내 문구로
+        // 전체 = 첫 화면: 선택된 책·검색어·상세도 풀기
         list.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
         search.value = "";
-        detail.empty.hidden = false;
-        detail.root.hidden = true;
+        showDetail(null);
       }
       applyFilter();
     });

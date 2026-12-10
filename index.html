@@ -12,6 +12,12 @@
       font-family: "Pretendard", sans-serif;
     }
 
+    /* 하이퍼링크: 브라우저 기본 파란색 + 밑줄 (Tailwind가 지운 기본 모양 되살림) */
+    a[href] {
+      color: #0000ee;
+      text-decoration: underline;
+    }
+
     /* 스크롤바 숨김 */
     * {
       scrollbar-width: none;
@@ -43,8 +49,8 @@
 
     /* 선택된 책등·시리즈 오른쪽 >>> */
     :root {
-      --arrow-space: 56px;  /* 책등 끝 ~ 상세 칸 = 16 + 아이콘 24 + 16 */
-      --arrow-width: 24px;
+      --arrow-space: 56px;  /* 책등 끝 ~ 상세 칸 = 14 + 아이콘 28 + 14 */
+      --arrow-width: 28px;  /* 모든 >>> ... 아이콘 가로 */
     }
     .select-arrow {
       display: none;
@@ -52,8 +58,8 @@
       top: 50%;
       left: calc(100% + (var(--arrow-space) - var(--arrow-width)) / 2);
       width: var(--arrow-width);
-      aspect-ratio: 1439 / 609.2;
-      transform: translateY(calc(-50% + 5.762%)); /* SVG 안 꺾쇠 위치 보정 */
+      aspect-ratio: 1608 / 628;
+      transform: translateY(calc(-50% + 6.608%)); /* SVG 안 꺾쇠 위치 보정 */
       background: currentColor;
       color: #d4141f; /* 로고 색 */
       mask: url(icons/chevrons-tight.svg) center / contain no-repeat;
@@ -62,6 +68,37 @@
     #book-list li[aria-current="true"] .select-arrow,
     [data-series][aria-current="true"] .select-arrow {
       display: block;
+    }
+
+    /* 글자 앞 >>> ... 아이콘: 크기 고정, 아랫변이 글자 기준선에 놓임 */
+    .icon-chevrons,
+    .icon-ellipsis {
+      display: inline-block;
+      width: var(--arrow-width);  /* >>> 크기는 어디서나 같음 (--arrow-width) */
+      aspect-ratio: 1608 / 628;
+      margin-right: 1em; /* 아이콘 ~ 글자 사이 */
+      background: #d4141f; /* 로고 색 */
+    }
+    .icon-chevrons {
+      mask: url(icons/chevrons-tight.svg) center / contain no-repeat;
+      -webkit-mask: url(icons/chevrons-tight.svg) center / contain no-repeat;
+    }
+    .icon-ellipsis {
+      mask: url(icons/ellipsis-tight.svg) center / contain no-repeat;
+      -webkit-mask: url(icons/ellipsis-tight.svg) center / contain no-repeat;
+    }
+
+    /* 접고 펴는 링크(details): 닫힘 >>>, 열림 ... (기본 ▶ 표시는 숨김) */
+    summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] > summary .icon-chevrons {
+      mask-image: url(icons/ellipsis-tight.svg);
+      -webkit-mask-image: url(icons/ellipsis-tight.svg);
     }
 
     /* 책등 글씨: 흰 박스일 때만 보임 */
@@ -90,7 +127,7 @@
     <aside class="hidden md:block md:sticky md:top-0 md:h-screen pb-4 pr-(--arrow-space) bg-[#eee]">
       <div class="w-[200px] flex flex-col">
         <button type="button" data-series="all" class="h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/이지스퍼블리싱.png" alt="이지스퍼블리싱" class="w-[160px]">
+          <img src="logo/이지스퍼블리싱.png" alt="이지스퍼블리싱" class="w-[180px]">
         </button>
         <button type="button" data-series="doenda" class="relative h-[200px] flex items-center justify-center cursor-pointer">
           <img src="logo/된다.png" alt="된다!" class="w-[130px]">
@@ -113,7 +150,7 @@
       <ul id="book-list" class="w-[514px] space-y-2"></ul> <!-- 폭 고정: 검색 결과가 없어도 칸 유지 -->
     </aside>
 
-    <!-- 상세 (script.js가 채움) -->
+    <!-- 상세 -->
     <section class="pb-4 bg-[#eee]">
       <div class="h-[200px] flex items-center gap-14">
         <img src="logo/링크도서관.png" alt="링크도서관" class="w-[142px]">
@@ -128,19 +165,36 @@
           </span>
         </label>
       </div>
-      <p id="detail-empty" class="text-gray-500">왼쪽 목록에서 책을 선택하세요.</p>
-
-      <article id="detail" class="flex flex-col gap-6 sm:flex-row" hidden>
-        <img id="detail-cover" class="w-48 h-auto self-start border border-gray-200" alt="">
-        <div>
-          <h2 id="detail-title" class="text-2xl font-bold mb-2"></h2>
-          <p id="detail-author" class="text-gray-700 mb-4"></p>
-          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-gray-600">
-            <dt>판형</dt><dd id="detail-size"></dd>
-            <dt>두께</dt><dd id="detail-thickness"></dd>
-          </dl>
-        </div>
-      </article>
+      <!-- 책별 상세: data-book = BOOKS의 title, 그 책을 누르면 보임 (script.js) -->
+      <div class="book-detail px-6" data-book="된다! 피그마+AI 디자인 10분 레시피" hidden>
+        <ul class="text-base font-bold space-y-8">
+          <li>
+            <details>
+              <summary><span class="icon-chevrons" aria-hidden="true"></span>피그마 실습 파일</summary>
+              <p class="mt-1 pl-[calc(var(--arrow-width)+1em)] font-normal">
+                다음 링크에서 해당하는 장을 클릭하면 피그마 실습 파일을 확인할 수 있습니다. 원하는 소스를 선택하고 자신의 피그마 파일에 붙여 넣으세요.<br><br>
+                1장: <a href="https://bit.ly/figma_recipe_01" target="_blank" rel="noopener">bit.ly/figma_recipe_01</a><br>
+                2장: <a href="https://bit.ly/figma_recipe_02" target="_blank" rel="noopener">bit.ly/figma_recipe_02</a><br>
+                3장: <a href="https://bit.ly/figma_recipe_03" target="_blank" rel="noopener">bit.ly/figma_recipe_03</a><br>
+                4장: <a href="https://bit.ly/figma_recipe_04" target="_blank" rel="noopener">bit.ly/figma_recipe_04</a><br>
+                5장: <a href="https://bit.ly/figma_recipe_05" target="_blank" rel="noopener">bit.ly/figma_recipe_05</a><br>
+                보너스: <a href="https://bit.ly/figma_recipe_plus" target="_blank" rel="noopener">bit.ly/figma_recipe_plus</a><br><br>
+                <a href="https://docs.google.com/spreadsheets/d/1d8gbv12Z7FdiAzoqrh_QfqZD3aHEs3AskZry5gUATKY/edit?gid=0#gid=0" target="_blank" rel="noopener">[장 별 실습 링크 정리 페이지]</a>
+              </p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="icon-chevrons" aria-hidden="true"></span>특별 부록 PDF</summary>
+              <p class="mt-1 pl-[calc(var(--arrow-width)+1em)] font-normal">
+                분량 제한으로 책에 다 넣지 못한 내용은 &lt;보너스&gt; PDF로 준비했습니다. 10가지 실무 예제부터 피그마 MCP 등을 다룬, 이 책에만 있는 [피튜의 스페셜 노트]까지 확인해 보세요.<br><br>
+                링크: <a href="https://bit.ly/figma_recipe_pdf" target="_blank" rel="noopener">bit.ly/figma_recipe_pdf</a>
+              </p>
+            </details>
+          </li>
+        </ul>
+        <img src="https://www.easyspub.co.kr/upload/BOOK/918/20261110081939320235S.png" alt="된다! 피그마+AI 디자인 10분 레시피 입체 표지" class="mt-8 w-[150px]">
+      </div>
     </section>
   </main>
 
