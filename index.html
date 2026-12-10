@@ -7,12 +7,29 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
-    /* 스크롤바 숨김 (스크롤은 됨) */
+    /* 페이지 전체 글꼴 */
+    body {
+      font-family: "Pretendard", sans-serif;
+    }
+
+    /* 스크롤바 숨김 */
     * {
       scrollbar-width: none;
     }
     *::-webkit-scrollbar {
       display: none;
+    }
+
+    /* 검색창: 자동완성 하늘색 배경을 페이지 배경색으로 덮음, 기본 x 버튼 숨김 */
+    #search:-webkit-autofill {
+      box-shadow: inset 0 0 0 1000px #eee;
+    }
+    #search:autofill {
+      box-shadow: inset 0 0 0 1000px #eee;
+    }
+    #search::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     /* 책등: 평소엔 흰 박스, hover·선택 시 실제 이미지 */
@@ -24,7 +41,7 @@
       filter: none;
     }
 
-    /* 선택된 책등·시리즈 오른쪽 >>> : 화살표 자리 가운데, 로고 색 */
+    /* 선택된 책등·시리즈 오른쪽 >>> */
     :root {
       --arrow-space: 56px;  /* 책등 끝 ~ 상세 칸 = 16 + 아이콘 24 + 16 */
       --arrow-width: 24px;
@@ -36,9 +53,9 @@
       left: calc(100% + (var(--arrow-space) - var(--arrow-width)) / 2);
       width: var(--arrow-width);
       aspect-ratio: 1439 / 609.2;
-      transform: translateY(calc(-50% + 5.762%)); /* SVG 안 꺾쇠가 위로 치우친 만큼 보정 */
+      transform: translateY(calc(-50% + 5.762%)); /* SVG 안 꺾쇠 위치 보정 */
       background: currentColor;
-      color: #d4141f; /* logo/이지스퍼블리싱.png 글자 색 */
+      color: #d4141f; /* 로고 색 */
       mask: url(icons/chevrons-tight.svg) center / contain no-repeat;
       -webkit-mask: url(icons/chevrons-tight.svg) center / contain no-repeat;
     }
@@ -49,7 +66,6 @@
 
     /* 책등 글씨: 흰 박스일 때만 보임 */
     .spine-text {
-      font-family: "Pretendard", sans-serif;
       font-weight: 700;
     }
     #book-list li:hover .spine-text,
@@ -70,22 +86,22 @@
 
   <!-- 시리즈(200 + 여백 56) | 책 목록(514 + 화살표 자리 56) | 상세 -->
   <main class="flex-1 w-full px-4 mx-auto grid grid-cols-1 md:grid-cols-[auto_auto_1fr] gap-2 md:gap-0">
-    <!-- 시리즈: 로고를 누르면 책 목록을 그 시리즈로 거름 (script.js BOOKS의 series) -->
+    <!-- 시리즈 필터 (script.js) -->
     <aside class="hidden md:block md:sticky md:top-0 md:h-screen pb-4 pr-(--arrow-space) bg-[#eee]">
       <div class="w-[200px] flex flex-col">
         <button type="button" data-series="all" class="h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/이지스퍼블리싱.png" alt="이지스퍼블리싱" class="w-[160px]"> <!-- 원본 400×72, 이전 크기(200/500)로 축소 -->
+          <img src="logo/이지스퍼블리싱.png" alt="이지스퍼블리싱" class="w-[160px]">
         </button>
         <button type="button" data-series="doenda" class="relative h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/된다.png" alt="된다!" class="w-[130px]"> <!-- 원본 326×155 -->
+          <img src="logo/된다.png" alt="된다!" class="w-[130px]">
           <span class="select-arrow" aria-hidden="true"></span>
         </button>
         <button type="button" data-series="doit" class="relative h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/두잇.png" alt="Do it!" class="w-[71px]"> <!-- 원본 177×301 -->
+          <img src="logo/두잇.png" alt="Do it!" class="w-[71px]">
           <span class="select-arrow" aria-hidden="true"></span>
         </button>
         <button type="button" data-series="teacher" class="relative h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/교사를위한.png" alt="교사를 위한" class="w-[108px]"> <!-- 원본 271×240 -->
+          <img src="logo/교사를위한.png" alt="교사를 위한" class="w-[108px]">
           <span class="select-arrow" aria-hidden="true"></span>
         </button>
       </div>
@@ -99,8 +115,18 @@
 
     <!-- 상세 (script.js가 채움) -->
     <section class="pb-4 bg-[#eee]">
-      <div class="h-[200px] flex items-center">
-        <img src="logo/링크도서관.png" alt="링크도서관" class="w-[142px]"> <!-- 원본 354×92, 이전 크기(200/500)로 축소 -->
+      <div class="h-[200px] flex items-center gap-14">
+        <img src="logo/링크도서관.png" alt="링크도서관" class="w-[142px]">
+        <!-- 검색창 (동작은 아직): 밑줄까지 간격 = label pb-*, 글자 크기 = input text-* -->
+        <label class="w-45 h-9 flex flex-col justify-end px-1 border-b-2 border-black">
+          <span class="flex items-center">
+            <input id="search" type="search" spellcheck="false" aria-label="책 검색"
+                   class="flex-1 min-w-0 bg-transparent text-base outline-none">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/>
+            </svg>
+          </span>
+        </label>
       </div>
       <p id="detail-empty" class="text-gray-500">왼쪽 목록에서 책을 선택하세요.</p>
 
@@ -118,7 +144,7 @@
     </section>
   </main>
 
-  <!-- 책등 항목: li 514px(257mm × 2) 고정, 세로가 짧은 책은 script.js가 div를 줄여 오른쪽 정렬 -->
+  <!-- 책등 항목: li 514px = 257mm × 2 -->
   <template id="book-item">
     <li class="relative w-[514px] cursor-pointer">
       <span class="select-arrow" aria-hidden="true"></span>

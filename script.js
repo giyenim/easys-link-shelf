@@ -123,6 +123,12 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelector('[data-series][aria-current="true"]')?.removeAttribute("aria-current");
       const series = button.dataset.series; // "all"이면 전체
       if (series !== "all") button.setAttribute("aria-current", "true");
+      else {
+        // 전체 = 첫 화면: 선택된 책도 풀고 상세는 안내 문구로
+        list.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
+        detail.empty.hidden = false;
+        detail.root.hidden = true;
+      }
       for (const [book, li] of items) li.hidden = series !== "all" && !book.series.includes(series);
     });
   }
