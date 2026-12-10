@@ -165,35 +165,10 @@
           </span>
         </label>
       </div>
-      <!-- 책별 상세: data-book = BOOKS의 title, 그 책을 누르면 보임 (script.js) -->
-      <div class="book-detail px-6" data-book="된다! 피그마+AI 디자인 10분 레시피" hidden>
-        <ul class="text-base font-bold space-y-8">
-          <li>
-            <details>
-              <summary><span class="icon-chevrons" aria-hidden="true"></span>피그마 실습 파일</summary>
-              <p class="mt-1 pl-[calc(var(--arrow-width)+1em)] font-normal">
-                다음 링크에서 해당하는 장을 클릭하면 피그마 실습 파일을 확인할 수 있습니다. 원하는 소스를 선택하고 자신의 피그마 파일에 붙여 넣으세요.<br><br>
-                1장: <a href="https://bit.ly/figma_recipe_01" target="_blank" rel="noopener">bit.ly/figma_recipe_01</a><br>
-                2장: <a href="https://bit.ly/figma_recipe_02" target="_blank" rel="noopener">bit.ly/figma_recipe_02</a><br>
-                3장: <a href="https://bit.ly/figma_recipe_03" target="_blank" rel="noopener">bit.ly/figma_recipe_03</a><br>
-                4장: <a href="https://bit.ly/figma_recipe_04" target="_blank" rel="noopener">bit.ly/figma_recipe_04</a><br>
-                5장: <a href="https://bit.ly/figma_recipe_05" target="_blank" rel="noopener">bit.ly/figma_recipe_05</a><br>
-                보너스: <a href="https://bit.ly/figma_recipe_plus" target="_blank" rel="noopener">bit.ly/figma_recipe_plus</a><br><br>
-                <a href="https://docs.google.com/spreadsheets/d/1d8gbv12Z7FdiAzoqrh_QfqZD3aHEs3AskZry5gUATKY/edit?gid=0#gid=0" target="_blank" rel="noopener">[장 별 실습 링크 정리 페이지]</a>
-              </p>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="icon-chevrons" aria-hidden="true"></span>특별 부록 PDF</summary>
-              <p class="mt-1 pl-[calc(var(--arrow-width)+1em)] font-normal">
-                분량 제한으로 책에 다 넣지 못한 내용은 &lt;보너스&gt; PDF로 준비했습니다. 10가지 실무 예제부터 피그마 MCP 등을 다룬, 이 책에만 있는 [피튜의 스페셜 노트]까지 확인해 보세요.<br><br>
-                링크: <a href="https://bit.ly/figma_recipe_pdf" target="_blank" rel="noopener">bit.ly/figma_recipe_pdf</a>
-              </p>
-            </details>
-          </li>
-        </ul>
-        <img src="https://www.easyspub.co.kr/upload/BOOK/918/20261110081939320235S.png" alt="된다! 피그마+AI 디자인 10분 레시피 입체 표지" class="mt-8 w-[150px]">
+      <!-- 책 상세: 책을 누르면 script.js가 books.js의 links·image로 채움 -->
+      <div id="book-detail" class="px-6" hidden>
+        <ul id="book-links" class="text-base font-bold space-y-8"></ul>
+        <img id="book-image" class="mt-8 w-[150px]" alt="">
       </div>
     </section>
   </main>
@@ -212,6 +187,17 @@
     </li>
   </template>
 
+  <!-- 상세 링크 항목: 누르면 펼침 (닫힘 >>>, 열림 ...) -->
+  <template id="link-item">
+    <li>
+      <details>
+        <summary><span class="icon-chevrons" aria-hidden="true"></span><span class="link-title"></span></summary>
+        <p class="link-body mt-1 pl-[calc(var(--arrow-width)+1em)] font-normal"></p>
+      </details>
+    </li>
+  </template>
+
+  <script src="books.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

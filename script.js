@@ -1,42 +1,4 @@
-// 책 데이터 (출판유통통합전산망 목록 순서 = 출간일 최신순)
-// - title = 책 제목이자 이미지 폴더 이름 (book/<title>/)
-//   폴더 안: 앞.jpg(앞표지), 뒤.jpg(뒤표지), 책등.jpg(세로 원본), 책등-가로.jpg(목록용, 반시계 90° 회전)
-// - w·h = 판형 가로·세로(mm), YES24 품목정보 기준 (2026-12-07 확인)
-// - t = 두께(mm), 책등 이미지 비율로 계산 (이미지 세로 ÷ 가로 × 세로 h, 반올림)
-//   상세 화면에만 표시 (목록 책등 두께는 이미지 비율로 바로 정해짐)
-// - front = 앞표지 파일 이름이 앞.jpg가 아닐 때만 지정
-// - spineText = 흰 책등 박스 위 글씨를 제목과 다르게 쓸 때만 지정 (기본은 title, 호버·선택 시엔 숨김)
-// - series = 속한 시리즈 (index.html 로고 버튼의 data-series 값: doenda, doit, teacher), 여러 개 가능
-const BOOKS = [
-  { title: "된다! AI 만능 엑셀", author: "최재석 지음", w: 188, h: 257, t: 14, series: ["doenda"] },
-  { title: "된다! 피그마+AI 디자인 10분 레시피", author: "하이서, 김대일, 김시원, 최유빈 지음", w: 188, h: 257, t: 20, series: ["doenda"] },
-  { title: "된다! AI 법률 상담", author: "권희성 지음", w: 188, h: 257, t: 15, series: ["doenda"] },
-  { title: "된다! 교사를 위한 AI 에듀테크 활용 백과", author: "권의선, 김권수, 배상우, 윤정민, 임석신, 임종택, 황수빈 지음", w: 188, h: 257, t: 17, series: ["doenda", "teacher"] },
-  { title: "된다! 하루 만에 끝내는 클로드 활용법", author: "노창범 지음", w: 188, h: 257, t: 15, front: "앞.png", series: ["doenda"] },
-  { title: "된다! 하루 만에 만드는 AI 영상 & 음악", author: "윤석관 지음", w: 188, h: 257, t: 13, series: ["doenda"] },
-  { title: "Do it! 바이브 코딩 + 클로드 코드", author: "고경희 지음", w: 188, h: 257, t: 18, series: ["doit"] },
-  { title: "된다! 7일 실무 엑셀", author: "한정희 지음", w: 188, h: 257, t: 23, series: ["doenda"] },
-  { title: "된다! 하루 만에 끝내는 제미나이 활용법", author: "권서림 지음", w: 188, h: 257, t: 15, series: ["doenda"] },
-  { title: "된다! 하루 만에 끝내는 나노 바나나 AI 이미지 만들기", author: "김세은 지음", w: 188, h: 257, t: 11, series: ["doenda"] },
-  { title: "Do it! 쉽게 배우는 머신러닝 + 딥러닝", author: "이홍재 지음, 김성륜 감수", w: 188, h: 257, t: 19, series: ["doit"] },
-  { title: "된다! 교사를 위한 에듀테크 바이브 코딩 수업 활용법", author: "최우현 지음", w: 188, h: 257, t: 15, series: ["doenda", "teacher"] },
-  { title: "Do it! 바이브 코딩 + 커서 AI", author: "허주희 지음", w: 188, h: 257, t: 18, series: ["doit"] },
-  { title: "Do it! AI 시대에 살아남는 프런트엔드 면접의 기술", author: "정희 지음", w: 170, h: 240, t: 25, series: ["doit"] },
-  { title: "Do it! 오토캐드 2027 + AI", author: "박한울 지음", w: 188, h: 257, t: 25, series: ["doit"] },
-  { title: "Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문", author: "박매일 지음", w: 188, h: 257, t: 20, series: ["doit"] },
-  { title: "된다! 스레드 활용법", author: "거북이걸음 지음", w: 188, h: 257, t: 15, series: ["doenda"] },
-  { title: "Do it! 유니티 6로 게임 제작 & 출시하기", author: "고정운 지음", w: 188, h: 257, t: 22, series: ["doit"] },
-  { title: "된다! 하루 만에 준비하는 캔바 AI 수업 활용법", author: "정인걸, 김경수 지음", w: 188, h: 257, t: 13, series: ["doenda", "teacher"] },
-  { title: "Do it! 바이브 코딩 + 안티그래비티", author: "조준수 지음", w: 188, h: 257, t: 13, series: ["doit"] },
-  { title: "된다! 캡컷 영상 편집", author: "지민이 지음", w: 188, h: 257, t: 16, series: ["doenda"] },
-  { title: "된다! AI 디자인 2026", author: "김희재 지음", w: 188, h: 257, t: 16, series: ["doenda"] },
-  { title: "된다! 포토샵 디자인", author: "강아윤 지음", w: 188, h: 257, t: 22, series: ["doenda"] },
-  { title: "된다! 제미나이, 클로드, 챗GPT AI 챗봇 만들기", author: "이재윤, 정해준 지음", w: 188, h: 257, t: 12, series: ["doenda"] },
-  { title: "Do it! 깡샘의 안드로이드 앱 프로그래밍 with 코틀린", author: "강성윤 지음", w: 188, h: 257, t: 29, series: ["doit"] },
-  { title: "된다! 링크드인 활용법", author: "변재일 지음", w: 188, h: 257, t: 14, series: ["doenda"] },
-  { title: "된다! AI 상위 노출", author: "이중대 지음", w: 152, h: 210, t: 10, series: ["doenda"] },
-  { title: "된다! 조회수 터지는 인스타그램 릴스 만들기", author: "최지영 지음", w: 188, h: 257, t: 13, series: ["doenda"] },
-];
+// 책 데이터(BOOKS)는 books.js에 있음 (index.html에서 이 파일보다 먼저 불러옴)
 
 // 책 폴더 안 파일 경로 (제목에 공백·특수문자가 있어서 URL로 인코딩)
 const bookFile = (book, name) => encodeURI(`book/${book.title}/${name}`);
@@ -49,10 +11,33 @@ document.addEventListener("DOMContentLoaded", () => {
   const list = document.getElementById("book-list");
   const template = document.getElementById("book-item");
 
-  // 책별 상세(index.html .book-detail): 누른 책의 것만 보이고, 없으면 모두 숨김
-  const details = document.querySelectorAll(".book-detail");
+  // 책 상세: books.js의 links(접고 펴는 항목)·image(입체 이미지)로 채움, book이 없으면 숨김
+  const detail = document.getElementById("book-detail");
+  const detailLinks = document.getElementById("book-links");
+  const detailImage = document.getElementById("book-image");
+  const linkTemplate = document.getElementById("link-item");
   function showDetail(book) {
-    for (const detail of details) detail.hidden = detail.dataset.book !== book?.title;
+    detail.hidden = !book;
+    if (!book) return;
+    detailLinks.replaceChildren(
+      ...(book.links ?? []).map((link) => {
+        const item = linkTemplate.content.cloneNode(true);
+        item.querySelector(".link-title").textContent = link.title;
+        const body = item.querySelector(".link-body");
+        body.innerHTML = link.body;
+        // 본문 링크는 모두 새 탭으로
+        for (const a of body.querySelectorAll("a[href]")) {
+          a.target = "_blank";
+          a.rel = "noopener";
+        }
+        return item;
+      }),
+    );
+    detailImage.hidden = !book.image;
+    if (book.image) {
+      detailImage.src = book.image;
+      detailImage.alt = `${book.title} 입체 표지`;
+    }
   }
 
   const items = []; // [book, li] — 시리즈·검색 필터용
