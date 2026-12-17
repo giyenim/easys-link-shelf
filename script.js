@@ -40,6 +40,31 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // 상세 자리: 데스크톱은 오른쪽 칸(원래 자리), 모바일(768px 미만)은 고른 책 바로 아래 목록 칸(li)
+  const desktop = matchMedia("(min-width: 48rem)"); // Tailwind md와 같은 기준
+  const detailHome = detail.parentElement;
+  const detailSlot = document.createElement("li");
+  let selected = null; // 고른 책 { book, li }, 없으면 null
+
+  function placeDetail() {
+    if (selected && !desktop.matches) {
+      detailSlot.append(detail);
+      selected.li.after(detailSlot);
+    } else {
+      detailHome.append(detail);
+      detailSlot.remove();
+    }
+  }
+
+  // 책 고르기: 선택 표시(aria-current) + 상세 채우고 자리 잡기, book이 null이면 선택 풀기
+  function select(book, li) {
+    selected?.li.removeAttribute("aria-current");
+    selected = book ? { book, li } : null;
+    li?.setAttribute("aria-current", "true");
+    showDetail(book);
+    placeDetail();
+  }
+
   const items = []; // [book, li] — 시리즈·검색 필터용
 
   for (const book of BOOKS) {
@@ -48,11 +73,20 @@ document.addEventListener("DOMContentLoaded", () => {
     li.title = book.title;
 
     const img = item.querySelector("img");
+    const spine = item.querySelector("div");
+    // 짧은 책은 실제 길이 비율만큼만 (예: 210mm → 257mm의 82%), 오른쪽에 붙음
+    const lengthRatio = Math.min(book.h / SPINE_LENGTH_MM, 1);
+    if (lengthRatio < 1) spine.style.width = `${lengthRatio * 100}%`;
+    // 책등 높이 --spine-height = 데스크톱에서의 높이 (모바일에서도 이 높이로 고정, index.html h-(--spine-height))
+    //   불러오기 전엔 두께 t로 어림(1mm = 2px), 불러온 뒤엔 이미지 비율로 정확히 (데스크톱 폭 × 세로 ÷ 가로)
+    const desktopWidth = lengthRatio * SPINE_LENGTH_MM * 2;
+    spine.style.setProperty("--spine-height", `${book.t * 2}px`);
+    img.addEventListener("load", () => {
+      spine.style.setProperty("--spine-height", `${(desktopWidth * img.naturalHeight) / img.naturalWidth}px`);
+    });
     img.loading = "lazy"; // 화면에 보일 때 불러오기 (src보다 먼저 지정)
     img.src = bookFile(book, "책등-가로.jpg");
     img.alt = book.title;
-    // 짧은 책은 실제 길이 비율만큼만 (예: 210mm → 257mm의 82%), 오른쪽에 붙음
-    if (book.h < SPINE_LENGTH_MM) item.querySelector("div").style.width = `${(book.h / SPINE_LENGTH_MM) * 100}%`;
 
     // 흰 책등 박스 위 글씨: 제목 (기본은 title)
     item.querySelector(".spine-title").textContent = book.spineText ?? book.title;
@@ -74,11 +108,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (authorEnd === -1) item.querySelector(".spine-author-role").remove();
 
-    // 클릭하면 선택된 책으로 표시(aria-current)하고 그 책 상세 보이기
+    // 클릭하면 그 책을 고르고 상세 보이기, 모바일에서 고른 책을 다시 누르면 닫기
     li.addEventListener("click", () => {
-      list.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
-      li.setAttribute("aria-current", "true");
-      showDetail(book);
+      if (selected?.li === li && !desktop.matches) select(null);
+      else select(book, li);
     });
 
     items.push([book, li]);
@@ -98,7 +131,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const matches = !query || normalize(`${book.title} ${book.author}`).includes(query);
       li.hidden = !(inSeries && matches);
     }
+    // 모바일: 고른 책이 목록에서 빠지면 그 아래 상세도 닫기
+    if (selected?.li.hidden && !desktop.matches) select(null);
   }
+
+  // 화면 폭이 768px을 넘나들면 상세를 맞는 자리로 옮김
+  desktop.addEventListener("change", () => {
+    applyFilter();
+    placeDetail();
+  });
 
   // 검색: 입력할 때마다 바로 거름 (제목·저자)
   search.addEventListener("input", applyFilter);
@@ -112,9 +153,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (currentSeries !== "all") button.setAttribute("aria-current", "true");
       else {
         // 전체 = 첫 화면: 선택된 책·검색어·상세도 풀기
-        list.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
         search.value = "";
-        showDetail(null);
+        select(null);
       }
       applyFilter();
     });

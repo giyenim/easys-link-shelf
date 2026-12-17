@@ -28,10 +28,10 @@
 
     /* 검색창: 자동완성 하늘색 배경을 페이지 배경색으로 덮음, 기본 x 버튼 숨김 */
     #search:-webkit-autofill {
-      box-shadow: inset 0 0 0 1000px #eee;
+      box-shadow: inset 0 0 0 1000px #f1f3f5;
     }
     #search:autofill {
-      box-shadow: inset 0 0 0 1000px #eee;
+      box-shadow: inset 0 0 0 1000px #f1f3f5;
     }
     #search::-webkit-search-cancel-button {
       -webkit-appearance: none;
@@ -39,12 +39,20 @@
     }
 
     /* 책등: 평소엔 흰 박스, hover·선택 시 실제 이미지 */
-    #book-list img {
+    #book-list .spine-img {
       filter: brightness(0) invert(1);
     }
-    #book-list li:hover img,
-    #book-list li[aria-current="true"] img {
+    #book-list li[aria-current="true"] .spine-img {
       filter: none;
+    }
+    /* hover는 마우스가 있는 기기에서만 (터치하면 hover가 눌린 채 남음) */
+    @media (hover: hover) {
+      #book-list li:hover .spine-img {
+        filter: none;
+      }
+      #book-list li:hover .spine-text {
+        display: none;
+      }
     }
 
     /* 선택된 책등·시리즈 오른쪽 >>> */
@@ -68,6 +76,20 @@
     #book-list li[aria-current="true"] .select-arrow,
     [data-series][aria-current="true"] .select-arrow {
       display: block;
+    }
+    /* 모바일(768px 미만): > 하나를 시계 방향 90° 돌려 아래에 (시리즈 로고·책등 바로 밑 8px부터)
+       크기는 >>> 안의 꺾쇠 하나와 같음: 가로 = --arrow-width × 408/1608 */
+    @media (width < 48rem) {
+      .select-arrow {
+        --chevron-width: calc(var(--arrow-width) * 408 / 1608);
+        width: var(--chevron-width);
+        aspect-ratio: 408 / 545;
+        mask-image: url(icons/chevron-tight.svg);
+        -webkit-mask-image: url(icons/chevron-tight.svg);
+        top: calc(100% + 8px + var(--chevron-width) / 2); /* 돌린 뒤 세로 = 원래 가로 */
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
     }
 
     /* 글자 앞 >>> ... 아이콘: 크기 고정, 아랫변이 글자 기준선에 놓임 */
@@ -105,7 +127,6 @@
     .spine-text {
       font-weight: 700;
     }
-    #book-list li:hover .spine-text,
     #book-list li[aria-current="true"] .spine-text {
       display: none;
     }
@@ -119,69 +140,77 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#eee] text-black leading-normal">
+<body class="min-w-[375px] md:min-w-[1236px] min-h-screen flex flex-col bg-[#f1f3f5] text-black leading-normal">
 
-  <!-- 시리즈(200 + 여백 56) | 책 목록(514 + 화살표 자리 56) | 상세 -->
-  <main class="flex-1 w-full px-4 mx-auto grid grid-cols-1 md:grid-cols-[auto_auto_1fr] gap-2 md:gap-0">
-    <!-- 시리즈 필터 (script.js) -->
-    <aside class="hidden md:block md:sticky md:top-0 md:h-screen pb-4 pr-(--arrow-space) bg-[#eee]">
-      <div class="w-[200px] flex flex-col">
-        <button type="button" data-series="all" class="h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/이지스퍼블리싱.png" alt="이지스퍼블리싱" class="w-[180px]">
+  <!-- 데스크톱(768px 이상): 시리즈(200 + 여백 56) | 책 목록(514 + 화살표 자리 56) | 머리(200px 높이) 아래 상세 -->
+  <!--   최소 폭 1236px (body md:min-w) = 좌우 패딩 16×2 + 시리즈 256 + 책 목록 570 + 상세 머리(로고 142 + 간격 56 + 검색창 180), 더 좁으면 가로 스크롤 -->
+  <!-- 모바일(768px 미만): 머리 → 시리즈 한 줄 → 책 목록, 상세는 고른 책 바로 아래 (script.js가 옮김) -->
+  <!--   최소 폭 375px (body min-w), 더 좁으면 가로 스크롤 -->
+  <main class="flex-1 w-full px-4 mx-auto grid content-start md:content-normal grid-cols-1 md:grid-cols-[auto_auto_1fr] md:grid-rows-[200px_1fr]">
+    <!-- 머리: 링크도서관 로고 + 검색창 -->
+    <header class="py-6 flex items-center justify-between md:col-start-3 md:row-start-1 md:py-0 md:justify-start md:gap-14">
+      <img src="logo/링크도서관.png" alt="링크도서관" class="w-[110px] md:w-[142px]">
+      <!-- 검색창 (제목·저자, script.js): 밑줄까지 간격 = label pb-*, 글자 크기 = input text-* -->
+      <label class="w-40 md:w-45 h-9 flex flex-col justify-end px-1 border-b-2 border-black">
+        <span class="flex items-center">
+          <input id="search" type="search" spellcheck="false" aria-label="책 검색"
+                 class="flex-1 min-w-0 bg-transparent text-base outline-none">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/>
+          </svg>
+        </span>
+      </label>
+    </header>
+
+    <!-- 시리즈 필터 (script.js): 모바일은 한 줄 가로 스크롤(화면 끝까지), 버튼 높이 같게(stretch, 아래 화살표 높이 맞춤), 로고 폭 = 데스크톱 폭(180·130·71·108)의 55%, 아래 pb-6 = 아래 화살표 자리 -->
+    <aside class="md:col-start-1 md:row-start-1 md:row-span-2 md:sticky md:top-0 md:h-screen md:pb-4 md:pr-(--arrow-space) bg-[#f1f3f5]">
+      <div class="-mx-4 px-4 pb-6 flex gap-10 overflow-x-auto md:mx-0 md:px-0 md:pb-0 md:w-[200px] md:flex-col md:gap-0 md:overflow-visible">
+        <button type="button" data-series="all" class="shrink-0 md:h-[200px] flex items-center justify-center cursor-pointer">
+          <img src="logo/이지스퍼블리싱.png" alt="이지스퍼블리싱" class="w-[99px] md:w-[180px]">
         </button>
-        <button type="button" data-series="doenda" class="relative h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/된다.png" alt="된다!" class="w-[130px]">
+        <button type="button" data-series="doenda" class="relative shrink-0 md:h-[200px] flex items-center justify-center cursor-pointer">
+          <img src="logo/된다.png" alt="된다!" class="w-[72px] md:w-[130px]">
           <span class="select-arrow" aria-hidden="true"></span>
         </button>
-        <button type="button" data-series="doit" class="relative h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/두잇.png" alt="Do it!" class="w-[71px]">
+        <button type="button" data-series="doit" class="relative shrink-0 md:h-[200px] flex items-center justify-center cursor-pointer">
+          <img src="logo/두잇.png" alt="Do it!" class="w-[39px] md:w-[71px]">
           <span class="select-arrow" aria-hidden="true"></span>
         </button>
-        <button type="button" data-series="teacher" class="relative h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/교사를위한.png" alt="교사를 위한" class="w-[108px]">
+        <button type="button" data-series="teacher" class="relative shrink-0 md:h-[200px] flex items-center justify-center cursor-pointer">
+          <img src="logo/교사를위한.png" alt="교사를 위한" class="w-[59px] md:w-[108px]">
           <span class="select-arrow" aria-hidden="true"></span>
         </button>
       </div>
     </aside>
 
-    <!-- 책 목록 (script.js가 채움) -->
-    <aside class="h-[70vh] overflow-y-auto pb-4 pr-(--arrow-space) md:sticky md:top-0 md:h-screen bg-[#eee]">
-      <div class="h-[200px]"></div>
-      <ul id="book-list" class="w-[514px] space-y-2"></ul> <!-- 폭 고정: 검색 결과가 없어도 칸 유지 -->
+    <!-- 책 목록 (script.js가 채움): 데스크톱은 칸 안에서 따로 스크롤 -->
+    <aside class="pb-4 md:col-start-2 md:row-start-1 md:row-span-2 md:sticky md:top-0 md:h-screen md:overflow-y-auto md:pr-(--arrow-space) bg-[#f1f3f5]">
+      <div class="hidden md:block h-[200px]"></div>
+      <ul id="book-list" class="w-full md:w-[514px] space-y-2"></ul> <!-- 데스크톱 폭 고정: 검색 결과가 없어도 칸 유지 -->
     </aside>
 
-    <!-- 상세 -->
-    <section class="pb-4 bg-[#eee]">
-      <div class="h-[200px] flex items-center gap-14">
-        <img src="logo/링크도서관.png" alt="링크도서관" class="w-[142px]">
-        <!-- 검색창 (제목·저자, script.js): 밑줄까지 간격 = label pb-*, 글자 크기 = input text-* -->
-        <label class="w-45 h-9 flex flex-col justify-end px-1 border-b-2 border-black">
-          <span class="flex items-center">
-            <input id="search" type="search" spellcheck="false" aria-label="책 검색"
-                   class="flex-1 min-w-0 bg-transparent text-base outline-none">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/>
-            </svg>
-          </span>
-        </label>
-      </div>
-      <!-- 책 상세: 책을 누르면 script.js가 books.js의 links·image로 채움 -->
-      <div id="book-detail" class="px-6" hidden>
-        <ul id="book-links" class="text-base font-bold space-y-8"></ul>
-        <img id="book-image" class="mt-8 w-[150px]" alt="">
+    <!-- 상세 (데스크톱 자리) -->
+    <section class="pb-4 md:col-start-3 md:row-start-2 bg-[#f1f3f5]">
+      <!-- 책 상세: 책을 누르면 script.js가 books.js의 links·image로 채움, 모바일에선 고른 책 바로 아래로 옮김 -->
+      <!--   모바일 위쪽 여백 pt-6 = 책등 밑 아래 화살표(> 90°) 자리 -->
+      <div id="book-detail" class="px-2 pt-6 pb-4 md:px-0 md:pt-0 md:pb-0 md:pl-6" hidden>
+        <ul id="book-links" class="text-base font-bold space-y-4 md:space-y-8"></ul>
+        <img id="book-image" class="mt-4 md:mt-8 w-[150px]" alt="">
       </div>
     </section>
   </main>
 
-  <!-- 책등 항목: li 514px = 257mm × 2 -->
+  <!-- 책등 항목: 데스크톱 li 514px = 257mm × 2, 모바일은 화면 폭 -->
+  <!--   글씨 크기·간격은 데스크톱과 같은 px로 고정 (책등 폭과 상관없음), 단 600px 미만에선 좌우 여백 12px (px-3), 제목 14px, 제목~저자 간격 16px (ml-4), 저자 8px -->
+  <!--   모바일 책등 높이 = 데스크톱 높이 (--spine-height, script.js), 칸은 흰 배경(= 흰 박스), 실제 이미지는 폭에 맞춰 줄여 흰 칸 세로 가운데 (object-contain, 잘림 없음) -->
   <template id="book-item">
-    <li class="relative w-[514px] cursor-pointer">
+    <li class="relative w-full md:w-[514px] cursor-pointer">
       <span class="select-arrow" aria-hidden="true"></span>
-      <div class="relative ml-auto">
-        <img class="block w-full" alt="">
-        <span class="spine-text absolute inset-0 flex items-center px-4 text-lg leading-none text-black whitespace-nowrap overflow-hidden">
+      <div class="relative ml-auto h-(--spine-height) bg-white md:h-auto md:bg-transparent">
+        <img class="spine-img block w-full h-full object-contain md:h-auto" alt="">
+        <span class="spine-text absolute inset-0 flex items-center px-4 max-[600px]:px-3 text-lg max-[600px]:text-[14px] leading-none text-black whitespace-nowrap overflow-hidden">
           <span class="spine-title"></span>
-          <span class="spine-author ml-7 text-[10px]"><span class="spine-author-name font-medium"></span> <span class="spine-author-role font-light">지음</span></span>
+          <span class="spine-author ml-7 max-[600px]:ml-4 text-[10px] max-[600px]:text-[8px]"><span class="spine-author-name font-medium"></span> <span class="spine-author-role font-light">지음</span></span>
         </span>
       </div>
     </li>
