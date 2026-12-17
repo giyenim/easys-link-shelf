@@ -207,16 +207,17 @@
   </main>
 
   <!-- 책등 항목: 데스크톱 li 514px = 257mm × 2, 모바일은 화면 폭 -->
-  <!--   글씨 크기·간격은 데스크톱과 같은 px로 고정 (책등 폭과 상관없음), 단 600px 미만에선 좌우 여백 12px (px-3), 제목 16px, 제목~저자 간격 16px (ml-4), 저자 8px, 440px 미만에선 저자 숨김 -->
+  <!--   글씨 크기·간격은 데스크톱과 같은 px로 고정 (책등 폭과 상관없음), 단 600px 미만에선 좌우 여백 12px (inset-x-3), 제목 16px, 제목~저자 간격 16px (ml-4), 저자 8px
+  <!--   넘치면 제목 끝을 …로 줄임 (truncate), 저자는 그대로 (shrink-0) -->
   <!--   모바일 책등 높이 = 데스크톱 높이 (--spine-height, script.js), 칸은 흰 배경(= 흰 박스), 실제 이미지는 폭에 맞춰 줄여 흰 칸 세로 가운데 (object-contain, 잘림 없음) -->
   <template id="book-item">
     <li class="relative w-full desk:w-[514px] cursor-pointer">
       <span class="select-arrow" aria-hidden="true"></span>
       <div class="relative ml-auto h-(--spine-height) bg-white desk:h-auto desk:bg-transparent">
         <img class="spine-img block w-full h-full object-contain desk:h-auto" alt="">
-        <span class="spine-text absolute inset-0 flex items-center px-4 max-[600px]:px-3 text-lg max-[600px]:text-[16px] leading-none text-black whitespace-nowrap overflow-hidden">
-          <span class="spine-title"></span>
-          <span class="spine-author ml-7 max-[600px]:ml-4 text-[10px] max-[600px]:text-[8px] max-[440px]:hidden"><span class="spine-author-name font-medium"></span> <span class="spine-author-role font-light">지음</span></span>
+        <span class="spine-text absolute inset-y-0 inset-x-4 max-[600px]:inset-x-3 flex items-center text-lg max-[600px]:text-[16px] leading-none text-black whitespace-nowrap overflow-hidden">
+          <span class="spine-title truncate"></span>
+          <span class="spine-author shrink-0 ml-7 max-[600px]:ml-4 text-[10px] max-[600px]:text-[8px]"><span class="spine-author-name font-medium"></span> <span class="spine-author-role font-light">지음</span></span>
         </span>
       </div>
     </li>
