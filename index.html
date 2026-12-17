@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Link Shelf</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- 데스크톱 기준 desk: = 1240px 이상 (tailwind.css에도 같은 값, IntelliSense용) -->
+  <style type="text/tailwindcss">
+    @theme {
+      --breakpoint-desk: 77.5rem;
+    }
+  </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     /* 페이지 전체 글꼴 */
@@ -77,9 +83,9 @@
     [data-series][aria-current="true"] .select-arrow {
       display: block;
     }
-    /* 모바일(768px 미만): > 하나를 시계 방향 90° 돌려 아래에 (시리즈 로고·책등 바로 밑 8px부터)
+    /* 모바일(1240px 미만): > 하나를 시계 방향 90° 돌려 아래에 (시리즈 로고·책등 바로 밑 8px부터)
        크기는 >>> 안의 꺾쇠 하나와 같음: 가로 = --arrow-width × 408/1608 */
-    @media (width < 48rem) {
+    @media (width < 77.5rem) { /* desk 기준 1240px */
       .select-arrow {
         --chevron-width: calc(var(--arrow-width) * 408 / 1608);
         width: var(--chevron-width);
@@ -140,18 +146,18 @@
     }
   </style>
 </head>
-<body class="min-w-[375px] md:min-w-[1236px] min-h-screen flex flex-col bg-[#f1f3f5] text-black leading-normal">
+<body class="min-w-[375px] min-h-screen flex flex-col bg-[#f1f3f5] text-black leading-normal">
 
-  <!-- 데스크톱(768px 이상): 시리즈(200 + 여백 56) | 책 목록(514 + 화살표 자리 56) | 머리(200px 높이) 아래 상세 -->
-  <!--   최소 폭 1236px (body md:min-w) = 좌우 패딩 16×2 + 시리즈 256 + 책 목록 570 + 상세 머리(로고 142 + 간격 56 + 검색창 180), 더 좁으면 가로 스크롤 -->
-  <!-- 모바일(768px 미만): 머리 → 시리즈 한 줄 → 책 목록, 상세는 고른 책 바로 아래 (script.js가 옮김) -->
+  <!-- 데스크톱(1240px 이상, Tailwind desk:): 시리즈(200 + 여백 56) | 책 목록(514 + 화살표 자리 56) | 머리(200px 높이) 아래 상세 -->
+  <!--   필요한 폭 1236px = 좌우 패딩 16×2 + 시리즈 256 + 책 목록 570 + 상세 머리(로고 142 + 간격 56 + 검색창 180) → 그보다 넉넉한 1240px부터 데스크톱 -->
+  <!-- 모바일(1240px 미만): 머리 → 시리즈 한 줄 → 책 목록, 상세는 고른 책 바로 아래 (script.js가 옮김) -->
   <!--   최소 폭 375px (body min-w), 더 좁으면 가로 스크롤 -->
-  <main class="flex-1 w-full px-4 mx-auto grid content-start md:content-normal grid-cols-1 md:grid-cols-[auto_auto_1fr] md:grid-rows-[200px_1fr]">
+  <main class="flex-1 w-full max-w-[546px] desk:max-w-none px-4 mx-auto grid content-start desk:content-normal grid-cols-1 desk:grid-cols-[auto_auto_1fr] desk:grid-rows-[200px_1fr]"> <!-- 모바일: 화면 전체 최대 546px(책 목록 514 + 패딩 32), 더 넓으면 가운데 정렬 / 데스크톱: 제한 없음 -->
     <!-- 머리: 링크도서관 로고 + 검색창 -->
-    <header class="py-6 flex items-center justify-between md:col-start-3 md:row-start-1 md:py-0 md:justify-start md:gap-14">
-      <img src="logo/링크도서관.png" alt="링크도서관" class="w-[110px] md:w-[142px]">
+    <header class="py-6 flex items-center justify-between desk:col-start-3 desk:row-start-1 desk:py-0 desk:justify-start desk:gap-14">
+      <img src="logo/링크도서관.png" alt="링크도서관" class="w-[110px] desk:w-[142px]">
       <!-- 검색창 (제목·저자, script.js): 밑줄까지 간격 = label pb-*, 글자 크기 = input text-* -->
-      <label class="w-40 md:w-45 h-9 flex flex-col justify-end px-1 border-b-2 border-black">
+      <label class="w-40 desk:w-45 h-9 flex flex-col justify-end px-1 border-b-2 border-black">
         <span class="flex items-center">
           <input id="search" type="search" spellcheck="false" aria-label="책 검색"
                  class="flex-1 min-w-0 bg-transparent text-base outline-none">
@@ -163,54 +169,54 @@
     </header>
 
     <!-- 시리즈 필터 (script.js): 모바일은 한 줄 가로 스크롤(화면 끝까지), 버튼 높이 같게(stretch, 아래 화살표 높이 맞춤), 로고 폭 = 데스크톱 폭(180·130·71·108)의 55%, 아래 pb-6 = 아래 화살표 자리 -->
-    <aside class="md:col-start-1 md:row-start-1 md:row-span-2 md:sticky md:top-0 md:h-screen md:pb-4 md:pr-(--arrow-space) bg-[#f1f3f5]">
-      <div class="-mx-4 px-4 pb-6 flex gap-10 overflow-x-auto md:mx-0 md:px-0 md:pb-0 md:w-[200px] md:flex-col md:gap-0 md:overflow-visible">
-        <button type="button" data-series="all" class="shrink-0 md:h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/이지스퍼블리싱.png" alt="이지스퍼블리싱" class="w-[99px] md:w-[180px]">
+    <aside class="desk:col-start-1 desk:row-start-1 desk:row-span-2 desk:sticky desk:top-0 desk:h-screen desk:pb-4 desk:pr-(--arrow-space) bg-[#f1f3f5]">
+      <div class="-mx-4 px-4 pb-6 flex gap-10 overflow-x-auto desk:mx-0 desk:px-0 desk:pb-0 desk:w-[200px] desk:flex-col desk:gap-0 desk:overflow-visible">
+        <button type="button" data-series="all" class="shrink-0 desk:h-[200px] flex items-center justify-center cursor-pointer">
+          <img src="logo/이지스퍼블리싱.png" alt="이지스퍼블리싱" class="w-[99px] desk:w-[180px]">
         </button>
-        <button type="button" data-series="doenda" class="relative shrink-0 md:h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/된다.png" alt="된다!" class="w-[72px] md:w-[130px]">
+        <button type="button" data-series="doenda" class="relative shrink-0 desk:h-[200px] flex items-center justify-center cursor-pointer">
+          <img src="logo/된다.png" alt="된다!" class="w-[72px] desk:w-[130px]">
           <span class="select-arrow" aria-hidden="true"></span>
         </button>
-        <button type="button" data-series="doit" class="relative shrink-0 md:h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/두잇.png" alt="Do it!" class="w-[39px] md:w-[71px]">
+        <button type="button" data-series="doit" class="relative shrink-0 desk:h-[200px] flex items-center justify-center cursor-pointer">
+          <img src="logo/두잇.png" alt="Do it!" class="w-[39px] desk:w-[71px]">
           <span class="select-arrow" aria-hidden="true"></span>
         </button>
-        <button type="button" data-series="teacher" class="relative shrink-0 md:h-[200px] flex items-center justify-center cursor-pointer">
-          <img src="logo/교사를위한.png" alt="교사를 위한" class="w-[59px] md:w-[108px]">
+        <button type="button" data-series="teacher" class="relative shrink-0 desk:h-[200px] flex items-center justify-center cursor-pointer">
+          <img src="logo/교사를위한.png" alt="교사를 위한" class="w-[59px] desk:w-[108px]">
           <span class="select-arrow" aria-hidden="true"></span>
         </button>
       </div>
     </aside>
 
     <!-- 책 목록 (script.js가 채움): 데스크톱은 칸 안에서 따로 스크롤 -->
-    <aside class="pb-4 md:col-start-2 md:row-start-1 md:row-span-2 md:sticky md:top-0 md:h-screen md:overflow-y-auto md:pr-(--arrow-space) bg-[#f1f3f5]">
-      <div class="hidden md:block h-[200px]"></div>
-      <ul id="book-list" class="w-full md:w-[514px] space-y-2"></ul> <!-- 데스크톱 폭 고정: 검색 결과가 없어도 칸 유지 -->
+    <aside class="pb-4 desk:col-start-2 desk:row-start-1 desk:row-span-2 desk:sticky desk:top-0 desk:h-screen desk:overflow-y-auto desk:pr-(--arrow-space) bg-[#f1f3f5]">
+      <div class="hidden desk:block h-[200px]"></div>
+      <ul id="book-list" class="w-full max-w-[514px] desk:w-[514px] space-y-2"></ul> <!-- 모바일은 최대 514px(책등이 데스크톱보다 길어지지 않게), 데스크톱 폭 고정: 검색 결과가 없어도 칸 유지 -->
     </aside>
 
     <!-- 상세 (데스크톱 자리) -->
-    <section class="pb-4 md:col-start-3 md:row-start-2 bg-[#f1f3f5]">
+    <section class="pb-4 desk:col-start-3 desk:row-start-2 bg-[#f1f3f5]">
       <!-- 책 상세: 책을 누르면 script.js가 books.js의 links·image로 채움, 모바일에선 고른 책 바로 아래로 옮김 -->
       <!--   모바일 위쪽 여백 pt-6 = 책등 밑 아래 화살표(> 90°) 자리 -->
-      <div id="book-detail" class="px-2 pt-6 pb-4 md:px-0 md:pt-0 md:pb-0 md:pl-6" hidden>
-        <ul id="book-links" class="text-base font-bold space-y-4 md:space-y-8"></ul>
-        <img id="book-image" class="mt-4 md:mt-8 w-[150px]" alt="">
+      <div id="book-detail" class="px-2 pt-6 pb-4 desk:px-0 desk:pt-0 desk:pb-0 desk:pl-6" hidden>
+        <ul id="book-links" class="text-base font-bold space-y-4 desk:space-y-8"></ul>
+        <img id="book-image" class="mt-4 desk:mt-8 w-[150px]" alt="">
       </div>
     </section>
   </main>
 
   <!-- 책등 항목: 데스크톱 li 514px = 257mm × 2, 모바일은 화면 폭 -->
-  <!--   글씨 크기·간격은 데스크톱과 같은 px로 고정 (책등 폭과 상관없음), 단 600px 미만에선 좌우 여백 12px (px-3), 제목 14px, 제목~저자 간격 16px (ml-4), 저자 8px -->
+  <!--   글씨 크기·간격은 데스크톱과 같은 px로 고정 (책등 폭과 상관없음), 단 600px 미만에선 좌우 여백 12px (px-3), 제목 16px, 제목~저자 간격 16px (ml-4), 저자 8px, 440px 미만에선 저자 숨김 -->
   <!--   모바일 책등 높이 = 데스크톱 높이 (--spine-height, script.js), 칸은 흰 배경(= 흰 박스), 실제 이미지는 폭에 맞춰 줄여 흰 칸 세로 가운데 (object-contain, 잘림 없음) -->
   <template id="book-item">
-    <li class="relative w-full md:w-[514px] cursor-pointer">
+    <li class="relative w-full desk:w-[514px] cursor-pointer">
       <span class="select-arrow" aria-hidden="true"></span>
-      <div class="relative ml-auto h-(--spine-height) bg-white md:h-auto md:bg-transparent">
-        <img class="spine-img block w-full h-full object-contain md:h-auto" alt="">
-        <span class="spine-text absolute inset-0 flex items-center px-4 max-[600px]:px-3 text-lg max-[600px]:text-[14px] leading-none text-black whitespace-nowrap overflow-hidden">
+      <div class="relative ml-auto h-(--spine-height) bg-white desk:h-auto desk:bg-transparent">
+        <img class="spine-img block w-full h-full object-contain desk:h-auto" alt="">
+        <span class="spine-text absolute inset-0 flex items-center px-4 max-[600px]:px-3 text-lg max-[600px]:text-[16px] leading-none text-black whitespace-nowrap overflow-hidden">
           <span class="spine-title"></span>
-          <span class="spine-author ml-7 max-[600px]:ml-4 text-[10px] max-[600px]:text-[8px]"><span class="spine-author-name font-medium"></span> <span class="spine-author-role font-light">지음</span></span>
+          <span class="spine-author ml-7 max-[600px]:ml-4 text-[10px] max-[600px]:text-[8px] max-[440px]:hidden"><span class="spine-author-name font-medium"></span> <span class="spine-author-role font-light">지음</span></span>
         </span>
       </div>
     </li>

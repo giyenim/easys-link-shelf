@@ -2,3 +2,8 @@
    페이지 스타일은 index.html의 CDN 스크립트가 적용하므로 이 파일은 HTML에 연결하지 않습니다.
    @theme 등으로 커스텀 값을 추가하면 IntelliSense에도 반영됩니다. */
 @import "tailwindcss";
+
+/* 데스크톱 기준 desk: = 1240px 이상 (index.html의 <style type="text/tailwindcss">와 같은 값) */
+@theme {
+  --breakpoint-desk: 77.5rem;
+}

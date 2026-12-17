@@ -40,8 +40,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 상세 자리: 데스크톱은 오른쪽 칸(원래 자리), 모바일(768px 미만)은 고른 책 바로 아래 목록 칸(li)
-  const desktop = matchMedia("(min-width: 48rem)"); // Tailwind md와 같은 기준
+  // 상세 자리: 데스크톱은 오른쪽 칸(원래 자리), 모바일(1240px 미만)은 고른 책 바로 아래 목록 칸(li)
+  const desktop = matchMedia("(min-width: 77.5rem)"); // Tailwind desk(1240px)와 같은 기준
   const detailHome = detail.parentElement;
   const detailSlot = document.createElement("li");
   let selected = null; // 고른 책 { book, li }, 없으면 null
@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (selected?.li.hidden && !desktop.matches) select(null);
   }
 
-  // 화면 폭이 768px을 넘나들면 상세를 맞는 자리로 옮김
+  // 화면 폭이 1240px을 넘나들면 상세를 맞는 자리로 옮김
   desktop.addEventListener("change", () => {
     applyFilter();
     placeDetail();
