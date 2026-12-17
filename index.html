@@ -159,7 +159,8 @@
   <main class="flex-1 w-full max-w-[546px] desk:max-w-none px-4 mx-auto grid content-start desk:content-normal grid-cols-1 desk:grid-cols-[auto_auto_1fr] desk:grid-rows-[200px_1fr]"> <!-- 모바일: 화면 전체 최대 546px(책 목록 514 + 패딩 32), 더 넓으면 가운데 정렬 / 데스크톱: 제한 없음 -->
     <!-- 머리: 링크도서관 로고 + 검색창 -->
     <header class="py-6 flex items-center justify-between desk:col-start-3 desk:row-start-1 desk:py-0 desk:justify-start desk:gap-14">
-      <img src="logo/링크도서관.png" alt="링크도서관" class="w-[110px] desk:w-[142px]">
+      <!-- 링크도서관 로고: 이지스퍼블리싱(전체) 로고와 같은 동작 = 첫 화면으로 (script.js) -->
+      <button type="button" id="home" class="cursor-pointer"><img src="logo/링크도서관.png" alt="링크도서관" class="block w-[110px] desk:w-[142px]"></button>
       <!-- 검색창 (제목·저자, script.js): 밑줄까지 간격 = label pb-*, 글자 크기 = input text-* -->
       <label class="w-40 desk:w-45 h-9 flex flex-col justify-end px-1 border-b-2 border-black">
         <span class="flex items-center">

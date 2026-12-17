@@ -159,4 +159,9 @@ document.addEventListener("DOMContentLoaded", () => {
       applyFilter();
     });
   }
+
+  // 링크도서관 로고 = 이지스퍼블리싱(전체) 로고와 같은 동작
+  document.getElementById("home").addEventListener("click", () => {
+    document.querySelector('[data-series="all"]').click();
+  });
 });
