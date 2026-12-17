@@ -24,11 +24,11 @@
       text-decoration: underline;
     }
 
-    /* 스크롤바 숨김 */
-    * {
+    /* 스크롤바 숨김: 데스크톱 왼쪽 시리즈 칸·가운데 책 목록 칸(세로), 모바일 시리즈 필터 줄(가로) — 나머지는 기본 스크롤바 */
+    .no-scrollbar {
       scrollbar-width: none;
     }
-    *::-webkit-scrollbar {
+    .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
 
@@ -83,18 +83,22 @@
     [data-series][aria-current="true"] .select-arrow {
       display: block;
     }
-    /* 모바일(1240px 미만): > 하나를 시계 방향 90° 돌려 아래에 (시리즈 로고·책등 바로 밑 8px부터)
-       크기는 >>> 안의 꺾쇠 하나와 같음: 가로 = --arrow-width × 408/1608 */
+    /* 모바일(1240px 미만): 아래 꺾쇠 하나 (icons/chevron-down.svg), 가로 가운데
+       시리즈 로고·책등 밑 8px — 화살표(세로 --chevron-height) — 8px — 상세 (#book-detail 위 패딩)
+       크기는 >>> 안의 꺾쇠 하나와 같음: 세로 = --arrow-width × 408/1608 ≈ 7.1px */
+    :root {
+      --chevron-height: calc(var(--arrow-width) * 408 / 1608);
+    }
     @media (width < 77.5rem) { /* desk 기준 1240px */
       .select-arrow {
-        --chevron-width: calc(var(--arrow-width) * 408 / 1608);
-        width: var(--chevron-width);
-        aspect-ratio: 408 / 545;
-        mask-image: url(icons/chevron-tight.svg);
-        -webkit-mask-image: url(icons/chevron-tight.svg);
-        top: calc(100% + 8px + var(--chevron-width) / 2); /* 돌린 뒤 세로 = 원래 가로 */
+        top: calc(100% + 8px);
         left: 50%;
-        transform: translate(-50%, -50%) rotate(90deg);
+        width: auto;
+        height: var(--chevron-height);
+        aspect-ratio: 545 / 408;
+        transform: translateX(-50%);
+        mask-image: url(icons/chevron-down.svg);
+        -webkit-mask-image: url(icons/chevron-down.svg);
       }
     }
 
@@ -169,8 +173,8 @@
     </header>
 
     <!-- 시리즈 필터 (script.js): 모바일은 한 줄 가로 스크롤(화면 끝까지), 버튼 높이 같게(stretch, 아래 화살표 높이 맞춤), 로고 폭 = 데스크톱 폭(180·130·71·108)의 55%, 아래 pb-6 = 아래 화살표 자리 -->
-    <aside class="desk:col-start-1 desk:row-start-1 desk:row-span-2 desk:sticky desk:top-0 desk:h-screen desk:pb-4 desk:pr-(--arrow-space) bg-[#f1f3f5]">
-      <div class="-mx-4 px-4 pb-6 flex gap-10 overflow-x-auto desk:mx-0 desk:px-0 desk:pb-0 desk:w-[200px] desk:flex-col desk:gap-0 desk:overflow-visible">
+    <aside class="no-scrollbar desk:col-start-1 desk:row-start-1 desk:row-span-2 desk:sticky desk:top-0 desk:h-screen desk:overflow-y-auto desk:pb-4 desk:pr-(--arrow-space) bg-[#f1f3f5]">
+      <div class="no-scrollbar -mx-4 px-4 pb-6 flex gap-10 overflow-x-auto desk:mx-0 desk:px-0 desk:pb-0 desk:w-[200px] desk:flex-col desk:gap-0 desk:overflow-visible">
         <button type="button" data-series="all" class="shrink-0 desk:h-[200px] flex items-center justify-center cursor-pointer">
           <img src="logo/이지스퍼블리싱.png" alt="이지스퍼블리싱" class="w-[99px] desk:w-[180px]">
         </button>
@@ -190,7 +194,7 @@
     </aside>
 
     <!-- 책 목록 (script.js가 채움): 데스크톱은 칸 안에서 따로 스크롤 -->
-    <aside class="pb-4 desk:col-start-2 desk:row-start-1 desk:row-span-2 desk:sticky desk:top-0 desk:h-screen desk:overflow-y-auto desk:pr-(--arrow-space) bg-[#f1f3f5]">
+    <aside class="no-scrollbar pb-4 desk:col-start-2 desk:row-start-1 desk:row-span-2 desk:sticky desk:top-0 desk:h-screen desk:overflow-y-auto desk:pr-(--arrow-space) bg-[#f1f3f5]">
       <div class="hidden desk:block h-[200px]"></div>
       <ul id="book-list" class="w-full max-w-[514px] desk:w-[514px] space-y-2"></ul> <!-- 모바일은 최대 514px(책등이 데스크톱보다 길어지지 않게), 데스크톱 폭 고정: 검색 결과가 없어도 칸 유지 -->
     </aside>
@@ -199,7 +203,7 @@
     <section class="pb-4 desk:col-start-3 desk:row-start-2 bg-[#f1f3f5]">
       <!-- 책 상세: 책을 누르면 script.js가 books.js의 links·image로 채움, 모바일에선 고른 책 바로 아래로 옮김 -->
       <!--   모바일 위쪽 여백 pt-6 = 책등 밑 아래 화살표(> 90°) 자리 -->
-      <div id="book-detail" class="px-2 pt-6 pb-4 desk:px-0 desk:pt-0 desk:pb-0 desk:pl-6" hidden>
+      <div id="book-detail" class="px-2 pt-[calc(var(--chevron-height)+8px)] pb-4 desk:px-0 desk:pt-0 desk:pb-0 desk:pl-6" hidden>
         <ul id="book-links" class="text-base font-bold space-y-4 desk:space-y-8"></ul>
         <img id="book-image" class="mt-4 desk:mt-8 w-[150px]" alt="">
       </div>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="77 98 545 408" fill="currentColor" role="img" aria-label="v">
+  <!-- chevron-tight.svg의 '>'를 시계 방향 90° 돌린 아래 꺾쇠 (모바일 선택 표시), viewBox 545×408: 잉크에 딱 맞춤 -->
+  <path transform="rotate(90)" d="M98 -77 362 -346V-354L98 -622H240L506 -351L240 -77Z"/>
+</svg>
