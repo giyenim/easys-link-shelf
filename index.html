@@ -34,27 +34,40 @@
 
     /* 검색창: 자동완성 하늘색 배경을 페이지 배경색으로 덮음, 기본 x 버튼 숨김 */
     #search:-webkit-autofill {
-      box-shadow: inset 0 0 0 1000px #f1f3f5;
+      box-shadow: inset 0 0 0 1000px var(--page-bg);
     }
     #search:autofill {
-      box-shadow: inset 0 0 0 1000px #f1f3f5;
+      box-shadow: inset 0 0 0 1000px var(--page-bg);
     }
     #search::-webkit-search-cancel-button {
       -webkit-appearance: none;
       appearance: none;
     }
 
-    /* 책등: 평소엔 흰 박스, hover·선택 시 실제 이미지 */
+    /* 색: 페이지 배경, 책등 박스 (두 색을 바꿔 보려면 여기만) */
+    :root {
+      --page-bg: #fff;
+      --spine-bg: #e9ecef; /* Open Color gray 2 */
+    }
+
+    /* 책등: 평소엔 박스(--spine-bg, 이미지 숨김), hover·선택 시 실제 이미지 */
     #book-list .spine-img {
-      filter: brightness(0) invert(1);
+      opacity: 0;
     }
     #book-list li[aria-current="true"] .spine-img {
-      filter: none;
+      opacity: 1;
+    }
+    /* 이미지가 보일 때 박스 배경은 페이지 배경색 (모바일: 이미지 위아래 남는 칸, 데스크톱은 이미지가 박스를 다 덮어 차이 없음) */
+    #book-list li[aria-current="true"] > div {
+      background: var(--page-bg);
     }
     /* hover는 마우스가 있는 기기에서만 (터치하면 hover가 눌린 채 남음) */
     @media (hover: hover) {
       #book-list li:hover .spine-img {
-        filter: none;
+        opacity: 1;
+      }
+      #book-list li:hover > div {
+        background: var(--page-bg);
       }
       #book-list li:hover .spine-text {
         display: none;
@@ -133,16 +146,15 @@
       -webkit-mask-image: url(icons/ellipsis-tight.svg);
     }
 
-    /* 책등 글씨: 흰 박스일 때만 보임 */
+    /* 책등 글씨: 박스일 때만 보임 (선택되면 숨김) */
     .spine-text {
       font-weight: 700;
     }
     #book-list li[aria-current="true"] .spine-text {
       display: none;
     }
-    /* 저자 4명 이상: 여러 줄, 8px */
+    /* 저자 4명 이상: 두 줄 (script.js) */
     #book-list .spine-author.multi-line {
-      font-size: 8px;
       line-height: 1.4;
     }
     #book-list .spine-author.multi-line .spine-author-name {
@@ -150,7 +162,7 @@
     }
   </style>
 </head>
-<body class="min-w-[375px] min-h-screen flex flex-col bg-[#f1f3f5] text-black leading-normal">
+<body class="min-w-[375px] min-h-screen flex flex-col bg-(--page-bg) text-black leading-normal">
 
   <!-- 데스크톱(1240px 이상, Tailwind desk:): 시리즈(200 + 여백 56) | 책 목록(514 + 화살표 자리 56) | 머리(200px 높이) 아래 상세 -->
   <!--   필요한 폭 1236px = 좌우 패딩 16×2 + 시리즈 256 + 책 목록 570 + 상세 머리(로고 142 + 간격 56 + 검색창 180) → 그보다 넉넉한 1240px부터 데스크톱 -->
@@ -174,7 +186,7 @@
     </header>
 
     <!-- 시리즈 필터 (script.js): 모바일은 한 줄 가로 스크롤(화면 끝까지), 버튼 높이 같게(stretch, 아래 화살표 높이 맞춤), 로고 폭 = 데스크톱 폭(180·130·71·108)의 55%, 아래 pb-6 = 아래 화살표 자리 -->
-    <aside class="no-scrollbar desk:col-start-1 desk:row-start-1 desk:row-span-2 desk:sticky desk:top-0 desk:h-screen desk:overflow-y-auto desk:pb-4 desk:pr-(--arrow-space) bg-[#f1f3f5]">
+    <aside class="no-scrollbar desk:col-start-1 desk:row-start-1 desk:row-span-2 desk:sticky desk:top-0 desk:h-screen desk:overflow-y-auto desk:pb-4 desk:pr-(--arrow-space) bg-(--page-bg)">
       <div class="no-scrollbar -mx-4 px-4 pb-6 flex gap-10 overflow-x-auto desk:mx-0 desk:px-0 desk:pb-0 desk:w-[200px] desk:flex-col desk:gap-0 desk:overflow-visible">
         <button type="button" data-series="all" class="shrink-0 desk:h-[200px] flex items-center justify-center cursor-pointer">
           <img src="logo/이지스퍼블리싱.png" alt="이지스퍼블리싱" class="w-[99px] desk:w-[180px]">
@@ -195,13 +207,13 @@
     </aside>
 
     <!-- 책 목록 (script.js가 채움): 데스크톱은 칸 안에서 따로 스크롤 -->
-    <aside class="no-scrollbar pb-4 desk:col-start-2 desk:row-start-1 desk:row-span-2 desk:sticky desk:top-0 desk:h-screen desk:overflow-y-auto desk:pr-(--arrow-space) bg-[#f1f3f5]">
+    <aside class="no-scrollbar pb-4 desk:col-start-2 desk:row-start-1 desk:row-span-2 desk:sticky desk:top-0 desk:h-screen desk:overflow-y-auto desk:pr-(--arrow-space) bg-(--page-bg)">
       <div class="hidden desk:block h-[200px]"></div>
       <ul id="book-list" class="w-full max-w-[514px] desk:w-[514px] space-y-2"></ul> <!-- 모바일은 최대 514px(책등이 데스크톱보다 길어지지 않게), 데스크톱 폭 고정: 검색 결과가 없어도 칸 유지 -->
     </aside>
 
     <!-- 상세 (데스크톱 자리) -->
-    <section class="pb-4 desk:col-start-3 desk:row-start-2 bg-[#f1f3f5]">
+    <section class="pb-4 desk:col-start-3 desk:row-start-2 bg-(--page-bg)">
       <!-- 책 상세: 책을 누르면 script.js가 books.js의 links·image로 채움, 모바일에선 고른 책 바로 아래로 옮김 -->
       <!--   모바일 위쪽 여백 pt-6 = 책등 밑 아래 화살표(> 90°) 자리 -->
       <div id="book-detail" class="px-2 pt-[calc(var(--chevron-height)+8px)] pb-4 desk:px-0 desk:pt-0 desk:pb-0 desk:pl-6" hidden>
@@ -212,17 +224,17 @@
   </main>
 
   <!-- 책등 항목: 데스크톱 li 514px = 257mm × 2, 모바일은 화면 폭 -->
-  <!--   글씨 크기·간격은 데스크톱과 같은 px로 고정 (책등 폭과 상관없음), 단 600px 미만에선 좌우 여백 12px (inset-x-3), 제목 16px, 제목~저자 간격 16px (ml-4), 저자 8px
+  <!--   제목 16px (모든 화면), 글씨 크기·간격은 px로 고정 (책등 폭과 상관없음), 단 600px 미만에선 좌우 여백 12px (inset-x-3), 제목~저자 간격 16px (ml-4), 저자 10px (모든 화면)
   <!--   넘치면 제목 끝을 …로 줄임 (truncate), 저자는 그대로 (shrink-0) -->
-  <!--   모바일 책등 높이 = 데스크톱 높이 (--spine-height, script.js), 칸은 흰 배경(= 흰 박스), 실제 이미지는 폭에 맞춰 줄여 흰 칸 세로 가운데 (object-contain, 잘림 없음) -->
+  <!--   모바일 책등 높이 = 데스크톱 높이 (--spine-height, script.js), 칸 배경 = --spine-bg, 실제 이미지는 폭에 맞춰 줄여 칸 세로 가운데 (object-contain, 잘림 없음) -->
   <template id="book-item">
     <li class="relative w-full desk:w-[514px] cursor-pointer">
       <span class="select-arrow" aria-hidden="true"></span>
-      <div class="relative ml-auto h-(--spine-height) bg-white desk:h-auto desk:bg-transparent">
+      <div class="relative ml-auto h-(--spine-height) bg-(--spine-bg) desk:h-auto">
         <img class="spine-img block w-full h-full object-contain desk:h-auto" alt="">
-        <span class="spine-text absolute inset-y-0 inset-x-4 max-[600px]:inset-x-3 flex items-center text-lg max-[600px]:text-[16px] leading-none text-black whitespace-nowrap overflow-hidden">
+        <span class="spine-text absolute inset-y-0 inset-x-4 max-[600px]:inset-x-3 flex items-center text-[16px] leading-none text-black whitespace-nowrap overflow-hidden">
           <span class="spine-title truncate"></span>
-          <span class="spine-author shrink-0 ml-7 max-[600px]:ml-4 text-[10px] max-[600px]:text-[8px]"><span class="spine-author-name font-medium"></span> <span class="spine-author-role font-light">지음</span></span>
+          <span class="spine-author shrink-0 ml-7 max-[600px]:ml-4 text-[10px]"><span class="spine-author-name font-medium"></span> <span class="spine-author-role font-light">지음</span></span>
         </span>
       </div>
     </li>

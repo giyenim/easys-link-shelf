@@ -4,8 +4,7 @@
 const bookFile = (book, name) => encodeURI(`book/${book.title}/${name}`);
 
 const SPINE_LENGTH_MM = 257; // 책등 기준 길이(mm) = li 너비 (index.html에서 257mm × 2px로 고정)
-const MULTILINE_AUTHORS = 4; // 저자가 이 수 이상이면 책등에 여러 줄로 씀 (글씨 2px 작게, index.html .multi-line)
-const AUTHORS_PER_LINE = 3; // 여러 줄일 때 한 줄 최대 저자 수
+const MULTILINE_AUTHORS = 4; // 저자가 이 수 이상이면 책등에 두 줄로 씀 (index.html .multi-line)
 
 document.addEventListener("DOMContentLoaded", () => {
   const list = document.getElementById("book-list");
@@ -96,11 +95,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const names = (authorEnd === -1 ? book.author : book.author.slice(0, authorEnd)).split(",").map((name) => name.trim());
     const authorName = item.querySelector(".spine-author-name");
     if (names.length >= MULTILINE_AUTHORS) {
-      // 저자가 많으면 여러 줄로: 한 줄 최대 3명, 앞줄부터 고르게 채움 (4명 → 2/2, 7명 → 3/3/1)
-      const lineCount = Math.ceil(names.length / AUTHORS_PER_LINE);
-      const perLine = Math.ceil(names.length / lineCount);
-      const lines = [];
-      for (let i = 0; i < names.length; i += perLine) lines.push(names.slice(i, i + perLine).join(", "));
+      // 저자가 많으면 두 줄로: 반씩 나누고 홀수면 앞줄이 한 명 더 (4명 → 2/2, 5명 → 3/2, 7명 → 4/3)
+      const half = Math.ceil(names.length / 2);
+      const lines = [names.slice(0, half).join(", "), names.slice(half).join(", ")];
       authorName.textContent = lines.join(",\n"); // 줄 끝 쉼표 + 줄바꿈 ("지음"은 마지막 줄 오른쪽에 붙음)
       item.querySelector(".spine-author").classList.add("multi-line");
     } else {
