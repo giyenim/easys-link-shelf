@@ -346,6 +346,24 @@ const BOOKS = [
         감사합니다 :)
         `,
       },
+      {
+        title: "유튜브 강의",
+        body: `
+        <iframe class="w-[320px] max-w-full aspect-video" src="https://www.youtube.com/embed/videoseries?list=PLUM2aMkkVgpQ" title="유튜브 강의" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        `,
+      },
+      {
+        title: "우현쌤 오픈카톡방",
+        body: `
+        <a href="https://open.kakao.com/o/ppKTOXCi">[오픈카톡방 입장하기]</a>
+        `,
+      },
+      {
+        title: "줌강연 다시보기",
+        body: `
+        <iframe class="w-[320px] max-w-full aspect-video" src="https://www.youtube.com/embed/tety-37_IVY" title="줌강연 다시보기" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        `,
+      },
     ],
   },
   {
