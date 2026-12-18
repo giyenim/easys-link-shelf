@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const list = document.getElementById("book-list");
   const template = document.getElementById("book-item");
 
-  // 책 상세: books.js의 links(접고 펴는 항목)·image(입체 이미지)로 채움, book이 없으면 숨김
+  // 책 상세: books.js의 links(접고 펴는 항목)와 책 폴더의 입체.png로 채움, book이 없으면 숨김
   const detail = document.getElementById("book-detail");
   const detailLinks = document.getElementById("book-links");
   const detailImage = document.getElementById("book-image");
@@ -32,11 +32,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return item;
       }),
     );
-    detailImage.hidden = !book.image;
-    if (book.image) {
-      detailImage.src = book.image;
-      detailImage.alt = `${book.title} 입체 표지`;
-    }
+    detailImage.src = bookFile(book, "입체.png");
+    detailImage.alt = `${book.title} 입체 표지`;
   }
 
   // 상세 자리: 데스크톱은 오른쪽 칸(원래 자리), 모바일(1240px 미만)은 고른 책 바로 아래 목록 칸(li)

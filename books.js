@@ -1,20 +1,37 @@
 // 책 데이터 (출판유통통합전산망 목록 순서 = 출간일 최신순)
 // - title = 책 제목이자 이미지 폴더 이름 (book/<title>/)
-//   폴더 안: 앞.jpg(앞표지), 뒤.jpg(뒤표지), 책등.jpg(세로 원본), 책등-가로.jpg(목록용, 반시계 90° 회전)
+//   폴더 안: 책등-가로.jpg(목록용 책등, 세로 책등을 반시계 90° 회전·가로 1200px),
+//            입체.png(상세 맨 아래 책 입체 이미지, 투명 여백을 잘라 내고 가로 300px)
+//   두 이미지 모두 출판유통통합전산망 메타데이터 상세의 책등·입체표지(3D 표지) 원본에서 만듦
 // - w·h = 판형 가로·세로(mm), YES24 품목정보 기준 (2026-12-07 확인)
-// - t = 두께(mm), 책등 이미지 비율로 계산 (이미지 세로 ÷ 가로 × 세로 h, 반올림)
-//   (지금은 화면에 안 씀, 목록 책등 두께는 이미지 비율로 바로 정해짐)
-// - front = 앞표지 파일 이름이 앞.jpg가 아닐 때만 지정 (지금은 화면에 안 씀)
+// - t = 두께(mm) (지금은 화면에 안 씀, 목록 책등 두께는 이미지 비율로 바로 정해짐)
 // - spineText = 흰 책등 박스 위 글씨를 제목과 다르게 쓸 때만 지정 (기본은 title, 호버·선택 시엔 숨김)
-// - series = 속한 시리즈 (index.html 로고 버튼의 data-series 값: doenda, doit, teacher), 여러 개 가능
-// - image = 상세 맨 아래 책 입체 이미지 (이지스퍼블리싱 홈페이지 자료실 이미지)
+// - series = 속한 시리즈 (index.html 로고 버튼의 data-series 값: doenda, doit, teacher), 여러 개 가능, 없으면 []
 // - links = 상세의 접고 펴는 항목들, 이지스퍼블리싱 자료실 기준
 //   title = 항목 제목, body = 펼치면 보이는 내용 (HTML: 줄바꿈 <br>, 링크 <a href="…">)
 //   링크는 script.js가 새 탭으로 열리게 함 (target 안 써도 됨)
 const BOOKS = [
   {
+    title: "클로드로 일하는 법", author: "오정민 지음", w: 188, h: 257, t: 11, series: [],
+    links: [
+      {
+        title: "실습 파일",
+        body: `
+        이 책을 실습하는 데 필요한 실습 파일을 내려받아 학습에 활용해 보세요.<br><br>
+        자사 자료실 <a href="https://drive.google.com/drive/u/0/folders/1sdHw0xOeY4t8Fvq3q0BomFhbCkZGa9hE?lfhs=2">(클릭)</a>
+        `,
+      },
+      {
+        title: "정오표",
+        body: `
+        책을 읽으시면서 오탈자나 수정이 필요한 내용을 발견하셨다면,<br>
+        먼저 정오표를 확인해 주세요. <a href="https://docs.google.com/spreadsheets/d/1r1MBwQI3UaHcVvMSsMIH8ir8CuBT_CE8tSgPe0aTvkc/edit">(클릭)</a>
+        `,
+      },
+    ],
+  },
+  {
     title: "된다! AI 만능 엑셀", author: "최재석 지음", w: 188, h: 257, t: 14, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/925/20261123110123491005S.png",
     links: [
       {
         title: "실습 파일",
@@ -44,7 +61,6 @@ const BOOKS = [
   },
   {
     title: "된다! 피그마+AI 디자인 10분 레시피", author: "하이서, 김대일, 김시원, 최유빈 지음", w: 188, h: 257, t: 20, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/918/20261110081939320235S.png",
     links: [
       {
         title: "피그마 실습 파일",
@@ -70,7 +86,6 @@ const BOOKS = [
   },
   {
     title: "된다! AI 법률 상담", author: "권희성 지음", w: 188, h: 257, t: 15, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/908/20261014155705509778S.png",
     links: [
       {
         title: "정오표",
@@ -87,7 +102,6 @@ const BOOKS = [
   },
   {
     title: "된다! 교사를 위한 AI 에듀테크 활용 백과", author: "권의선, 김권수, 배상우, 윤정민, 임석신, 임종택, 황수빈 지음", w: 188, h: 257, t: 17, series: ["doenda", "teacher"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/910/20261016092849056469S.png",
     links: [
       {
         title: "실습 파일",
@@ -116,8 +130,7 @@ const BOOKS = [
     ],
   },
   {
-    title: "된다! 하루 만에 끝내는 클로드 활용법", author: "노창범 지음", w: 188, h: 257, t: 15, front: "앞.png", series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/907/20260928163659926469S.png",
+    title: "된다! 하루 만에 끝내는 클로드 활용법", author: "노창범 지음", w: 188, h: 257, t: 15, series: ["doenda"],
     links: [
       {
         title: "실습 파일",
@@ -144,7 +157,6 @@ const BOOKS = [
   },
   {
     title: "된다! 하루 만에 만드는 AI 영상 & 음악", author: "윤석관 지음", w: 188, h: 257, t: 13, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/906/20260918120145025556S.png",
     links: [
       {
         title: "예제 파일",
@@ -174,7 +186,6 @@ const BOOKS = [
   },
   {
     title: "Do it! 바이브 코딩 + 클로드 코드", author: "고경희 지음", w: 188, h: 257, t: 18, series: ["doit"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/905/20260917112644681936S.png",
     links: [
       {
         title: "실습 파일",
@@ -195,7 +206,6 @@ const BOOKS = [
   },
   {
     title: "된다! 7일 실무 엑셀", author: "한정희 지음", w: 188, h: 257, t: 23, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/900/20260826170238978012S.png",
     links: [
       {
         title: "실습 파일",
@@ -217,7 +227,6 @@ const BOOKS = [
   },
   {
     title: "된다! 하루 만에 끝내는 제미나이 활용법", author: "권서림 지음", w: 188, h: 257, t: 15, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/896/20260813173713359806S.png",
     links: [
       {
         title: "예제 파일",
@@ -247,7 +256,6 @@ const BOOKS = [
   },
   {
     title: "된다! 하루 만에 끝내는 나노 바나나 AI 이미지 만들기", author: "김세은 지음", w: 188, h: 257, t: 11, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/895/20260806095711959256S.png",
     links: [
       {
         title: "예제 파일",
@@ -266,7 +274,6 @@ const BOOKS = [
   },
   {
     title: "Do it! 쉽게 배우는 머신러닝 + 딥러닝", author: "이홍재 지음, 김성륜 감수", w: 188, h: 257, t: 19, series: ["doit"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/901/20260819172705451178S.png",
     links: [
       {
         title: "실습 파일",
@@ -289,7 +296,6 @@ const BOOKS = [
   },
   {
     title: "된다! 교사를 위한 에듀테크 바이브 코딩 수업 활용법", author: "최우현 지음", w: 188, h: 257, t: 15, series: ["doenda", "teacher"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/891/20260728145229577251S.png",
     links: [
       {
         title: "실습 파일",
@@ -310,7 +316,6 @@ const BOOKS = [
   },
   {
     title: "Do it! 바이브 코딩 + 커서 AI", author: "허주희 지음", w: 188, h: 257, t: 18, series: ["doit"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/890/20260722104751968521S.png",
     links: [
       {
         title: "실습 파일",
@@ -332,7 +337,6 @@ const BOOKS = [
   },
   {
     title: "Do it! AI 시대에 살아남는 프런트엔드 면접의 기술", author: "정희 지음", w: 170, h: 240, t: 25, series: ["doit"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/886/20260629093521570147S.png",
     links: [
       {
         title: "정오표",
@@ -345,7 +349,6 @@ const BOOKS = [
   },
   {
     title: "Do it! 오토캐드 2027 + AI", author: "박한울 지음", w: 188, h: 257, t: 25, series: ["doit"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/881/20260604091312731668S.png",
     links: [
       {
         title: "예제 파일",
@@ -363,7 +366,6 @@ const BOOKS = [
   },
   {
     title: "Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문", author: "박매일 지음", w: 188, h: 257, t: 20, series: ["doit"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/883/20260611085436298656S.png",
     links: [
       {
         title: "실습 파일",
@@ -393,7 +395,6 @@ const BOOKS = [
   },
   {
     title: "된다! 스레드 활용법", author: "거북이걸음 지음", w: 188, h: 257, t: 15, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/874/20260512105850810275S.png",
     links: [
       {
         title: "정오표",
@@ -407,7 +408,6 @@ const BOOKS = [
   },
   {
     title: "Do it! 유니티 6로 게임 제작 & 출시하기", author: "고정운 지음", w: 188, h: 257, t: 22, series: ["doit"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/879/20260522101648200082S.png",
     links: [
       {
         title: "실습 파일",
@@ -427,7 +427,6 @@ const BOOKS = [
   },
   {
     title: "된다! 하루 만에 준비하는 캔바 AI 수업 활용법", author: "정인걸, 김경수 지음", w: 188, h: 257, t: 13, series: ["doenda", "teacher"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/872/20260427133720156872S.png",
     links: [
       {
         title: "수업 지도안, 활동지",
@@ -439,7 +438,6 @@ const BOOKS = [
   },
   {
     title: "Do it! 바이브 코딩 + 안티그래비티", author: "조준수 지음", w: 188, h: 257, t: 13, series: ["doit"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/878/20260519102136759742S.png",
     links: [
       {
         title: "실습 파일",
@@ -461,7 +459,6 @@ const BOOKS = [
   },
   {
     title: "된다! 캡컷 영상 편집", author: "지민이 지음", w: 188, h: 257, t: 16, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/873/20260423091405443898S.png",
     links: [
       {
         title: "예제 파일",
@@ -486,7 +483,6 @@ const BOOKS = [
   },
   {
     title: "된다! AI 디자인 2026", author: "김희재 지음", w: 188, h: 257, t: 16, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/871/20260413160038224045S.png",
     links: [
       {
         title: "실습 파일",
@@ -499,7 +495,6 @@ const BOOKS = [
   },
   {
     title: "된다! 포토샵 디자인", author: "강아윤 지음", w: 188, h: 257, t: 22, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/866/20260323120255290625S.png",
     links: [
       {
         title: "예제 파일",
@@ -523,7 +518,6 @@ const BOOKS = [
   },
   {
     title: "된다! 제미나이, 클로드, 챗GPT AI 챗봇 만들기", author: "이재윤, 정해준 지음", w: 188, h: 257, t: 12, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/859/20260312143427682769S.png",
     links: [
       {
         title: "업데이트 소식",
@@ -555,7 +549,6 @@ const BOOKS = [
   },
   {
     title: "Do it! 깡샘의 안드로이드 앱 프로그래밍 with 코틀린", author: "강성윤 지음", w: 188, h: 257, t: 29, series: ["doit"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/868/20260402121934661549S.png",
     links: [
       {
         title: "소스 파일",
@@ -578,7 +571,6 @@ const BOOKS = [
   },
   {
     title: "된다! 링크드인 활용법", author: "변재일 지음", w: 188, h: 257, t: 14, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/861/20260317111420549899S.png",
     links: [
       {
         title: "정오표",
@@ -592,7 +584,6 @@ const BOOKS = [
   },
   {
     title: "된다! AI 상위 노출", author: "이중대 지음", w: 152, h: 210, t: 10, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/857/20260303113012836429S.png",
     links: [
       {
         title: "정오표",
@@ -606,7 +597,6 @@ const BOOKS = [
   },
   {
     title: "된다! 조회수 터지는 인스타그램 릴스 만들기", author: "최지영 지음", w: 188, h: 257, t: 13, series: ["doenda"],
-    image: "https://www.easyspub.co.kr/upload/BOOK/856/20260226141229994328S.png",
     links: [
       {
         title: "학습 자료",
