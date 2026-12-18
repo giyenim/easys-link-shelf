@@ -18,14 +18,15 @@ const BOOKS = [
         title: "실습 파일",
         body: `
         이 책을 실습하는 데 필요한 실습 파일을 내려받아 학습에 활용해 보세요.<br><br>
-        자사 자료실 <a href="https://drive.google.com/drive/u/0/folders/1sdHw0xOeY4t8Fvq3q0BomFhbCkZGa9hE?lfhs=2">(클릭)</a>
+        ▶ 자사 자료실 [<a href="https://drive.google.com/drive/u/0/folders/1sdHw0xOeY4t8Fvq3q0BomFhbCkZGa9hE?lfhs=2">클릭</a>]
         `,
       },
       {
         title: "정오표",
         body: `
         책을 읽으시면서 오탈자나 수정이 필요한 내용을 발견하셨다면,<br>
-        먼저 정오표를 확인해 주세요. <a href="https://docs.google.com/spreadsheets/d/1r1MBwQI3UaHcVvMSsMIH8ir8CuBT_CE8tSgPe0aTvkc/edit">(클릭)</a>
+        다음 먼저 정오표를 확인해 주세요.<br><br>
+        ▶ 정오표 [<a href="https://docs.google.com/spreadsheets/d/1r1MBwQI3UaHcVvMSsMIH8ir8CuBT_CE8tSgPe0aTvkc/edit">클릭</a>]
         `,
       },
     ],
