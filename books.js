@@ -114,10 +114,17 @@ const BOOKS = [
         `,
       },
       {
-        title: "특별 부록 PDF",
+        title: "특별 부록 1",
         body: `
         한글 문서 작업이 빨라지는 치트키를 확인하세요.<br>
         <a href="https://drive.google.com/file/d/1-o9fcdLox-u0-eVTI6mg8K8KZ5wVB1jo/view?usp=drive_link">[부록 PDF 확인하기]</a>
+        `,
+      },
+      {
+        title: "특별 부록 2",
+        body: `
+        수업 준비 시간을 획기적으로 줄여 주는 쉽고 유용한 에듀테크 비법들을 담았어요.<br>
+        <a href="https://drive.google.com/file/d/1uJhr-yS8j46KcUfz729NiieSutPmylE6/view?usp=sharing">[부록 PDF 확인하기]</a>
         `,
       },
       {
