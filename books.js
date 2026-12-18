@@ -107,13 +107,6 @@ const BOOKS = [
     title: "된다! 교사를 위한 AI 에듀테크 활용 백과", author: "권의선, 김권수, 배상우, 윤정민, 임석신, 임종택, 황수빈 지음", w: 188, h: 257, t: 17, series: ["doenda", "teacher"],
     links: [
       {
-        title: "실습 파일",
-        body: `
-        노션 템플릿, 프롬프트 모음 등 책에서 다루는 실습 자료를 확인하세요.<br>
-        <a href="http://joo.is/된다활용백과">[실습 파일 확인하기]</a>
-        `,
-      },
-      {
         title: "특별 부록 1",
         body: `
         한글 문서 작업이 빨라지는 치트키를 확인하세요.<br>
@@ -128,19 +121,6 @@ const BOOKS = [
         `,
       },
       {
-        title: "교사 오픈카톡방",
-        body: `
-        AI와 에듀테크 관련 소식과 화면 업데이트 소식을 만나 보세요.<br>
-        <a href="https://open.kakao.com/o/pacxfPOi">[오픈카톡방 입장하기]</a>
-        `,
-      },
-      {
-        title: "업데이트 안내판",
-        body: `
-        <a href="http://joo.is/된다활용백과업데이트">[업데이트 안내판 확인하기]</a>
-        `,
-      },
-      {
         title: "온라인 강의 | 스노클 & AI 활용 교사 업무 경감",
         body: `
         권의선 선생님이 스노클로 서·논술형 평가와 AI 채점·피드백을, 배상우 선생님이 제미나이로 생기부 교과 세특 초안 만드는 법을 알려 드려요.
@@ -151,6 +131,26 @@ const BOOKS = [
         title: "온라인 강의 | 구글폼과 구글시트로 학생 기록하기",
         body: `
         <iframe class="w-[320px] max-w-full aspect-video" src="https://www.youtube.com/embed/NTRSXOJ4qX4" title="구글폼과 구글시트로 학생 기록하기" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        `,
+      },
+      {
+        title: "실습 파일",
+        body: `
+        노션 템플릿, 프롬프트 모음 등 책에서 다루는 실습 자료를 확인하세요.<br>
+        <a href="http://joo.is/된다활용백과">[실습 파일 확인하기]</a>
+        `,
+      },
+      {
+        title: "교사 오픈카톡방",
+        body: `
+        AI와 에듀테크 관련 소식과 화면 업데이트 소식을 만나 보세요.<br>
+        <a href="https://open.kakao.com/o/pacxfPOi">[오픈카톡방 입장하기]</a>
+        `,
+      },
+      {
+        title: "업데이트 안내판",
+        body: `
+        <a href="http://joo.is/된다활용백과업데이트">[업데이트 안내판 확인하기]</a>
         `,
       },
     ],
