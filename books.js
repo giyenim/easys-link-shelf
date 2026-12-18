@@ -329,6 +329,18 @@ const BOOKS = [
     title: "된다! 교사를 위한 에듀테크 바이브 코딩 수업 활용법", author: "최우현 지음", w: 188, h: 257, t: 15, series: ["doenda", "teacher"],
     links: [
       {
+        title: "줌강연 다시보기",
+        body: `
+        <iframe class="w-[320px] max-w-full aspect-video" src="https://www.youtube.com/embed/tety-37_IVY" title="줌강연 다시보기" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        `,
+      },
+      {
+        title: "유튜브 강의",
+        body: `
+        <a href="https://www.youtube.com/playlist?list=PLUM2aMkkVgpQ">[재생목록 바로가기]</a>
+        `,
+      },
+      {
         title: "실습 파일",
         body: `
         책에서 사용하는 실습 파일, 완성 프로그램, 실습 프롬프트 및 업데이트 사항은 아래 문서에서 확인하실 수 있습니다.<br><br>
@@ -347,21 +359,9 @@ const BOOKS = [
         `,
       },
       {
-        title: "유튜브 강의",
-        body: `
-        <a href="https://www.youtube.com/playlist?list=PLUM2aMkkVgpQ">[재생목록 바로가기]</a>
-        `,
-      },
-      {
         title: "우현쌤 오픈카톡방",
         body: `
         <a href="https://open.kakao.com/o/ppKTOXCi">[오픈카톡방 입장하기]</a>
-        `,
-      },
-      {
-        title: "줌강연 다시보기",
-        body: `
-        <iframe class="w-[320px] max-w-full aspect-video" src="https://www.youtube.com/embed/tety-37_IVY" title="줌강연 다시보기" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         `,
       },
     ],
