@@ -54,7 +54,8 @@ const BOOKS = [
         body: `
         내용 오류로 불편을 끼쳐드려 죄송합니다.<br>
         《된다! AI 만능 엑셀》의 정오표에서 내용을 확인해 주세요. <a href="https://docs.google.com/spreadsheets/d/1j_DNpq3UM9PnPENY4JCTOIQ8lXRg0_m92edQeU5KOPc/edit">(클릭)</a><br>
-        혹 발견하셔서 위의 메일로 알려 주시면 더 좋은 책을 만드는 데 활용하겠습니다!
+        혹 발견하셔서 다음 메일로 알려 주시면 더 좋은 책을 만드는 데 활용하겠습니다!<br>
+        esuuu729@easyspub.co.kr
         `,
       },
     ],
