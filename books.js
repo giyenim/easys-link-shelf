@@ -349,7 +349,7 @@ const BOOKS = [
       {
         title: "유튜브 강의",
         body: `
-        <iframe class="w-[320px] max-w-full aspect-video" src="https://www.youtube.com/embed/videoseries?list=PLUM2aMkkVgpQ" title="유튜브 강의" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <a href="https://www.youtube.com/playlist?list=PLUM2aMkkVgpQ">[재생목록 바로가기]</a>
         `,
       },
       {
