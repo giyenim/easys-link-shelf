@@ -18,7 +18,7 @@ const BOOKS = [
         title: "실습 파일",
         body: `
         이 책을 실습하는 데 필요한 실습 파일을 내려받아 학습에 활용해 보세요.<br><br>
-        ▶ 자사 자료실 [<a href="https://drive.google.com/drive/u/0/folders/1sdHw0xOeY4t8Fvq3q0BomFhbCkZGa9hE?lfhs=2">클릭</a>]
+        - 자사 자료실 [<a href="https://drive.google.com/drive/u/0/folders/1sdHw0xOeY4t8Fvq3q0BomFhbCkZGa9hE?lfhs=2">클릭</a>]
         `,
       },
       {
@@ -26,7 +26,7 @@ const BOOKS = [
         body: `
         책을 읽으시면서 오탈자나 수정이 필요한 내용을 발견하셨다면,<br>
         다음 먼저 정오표를 확인해 주세요.<br><br>
-        ▶ 정오표 [<a href="https://docs.google.com/spreadsheets/d/1r1MBwQI3UaHcVvMSsMIH8ir8CuBT_CE8tSgPe0aTvkc/edit">클릭</a>]
+        - 정오표 [<a href="https://docs.google.com/spreadsheets/d/1r1MBwQI3UaHcVvMSsMIH8ir8CuBT_CE8tSgPe0aTvkc/edit">클릭</a>]
         `,
       },
     ],
@@ -199,8 +199,8 @@ const BOOKS = [
         title: "실습 파일",
         body: `
         이 책을 실습하는 데 필요한 실습 파일을 내려받아 학습에 활용해 보세요.<br>
-        ▶ 저자 깃허브 [<a href="https://github.com/funnycom/doit-claude-code">클릭</a>]<br>
-        ▶ 자사 자료실 [<a href="https://drive.google.com/file/d/141-Z-uFQmmEQuROaon109yyW-37l4-FY/view?usp=drive_link">클릭</a>]
+        - 저자 깃허브 [<a href="https://github.com/funnycom/doit-claude-code">클릭</a>]<br>
+        - 자사 자료실 [<a href="https://drive.google.com/file/d/141-Z-uFQmmEQuROaon109yyW-37l4-FY/view?usp=drive_link">클릭</a>]
         `,
       },
       {
@@ -208,7 +208,7 @@ const BOOKS = [
         body: `
         책을 읽으시면서 오탈자나 수정이 필요한 내용을 발견하셨다면,<br>
         다음 먼저 정오표를 확인해 주세요.<br><br>
-        ▶ 정오표 [<a href="https://docs.google.com/spreadsheets/d/1K8sHx9bopRwl1gqHHFWXB3fJaZYC30j_UlfIxVvCqPk/edit?gid=0#gid=0">클릭</a>]
+        - 정오표 [<a href="https://docs.google.com/spreadsheets/d/1K8sHx9bopRwl1gqHHFWXB3fJaZYC30j_UlfIxVvCqPk/edit?gid=0#gid=0">클릭</a>]
         `,
       },
     ],
@@ -290,8 +290,8 @@ const BOOKS = [
         body: `
         이 책을 실습하는 데 필요한 노트북 파일, 실습 데이터, 되새김 문제 정답 파일을<br>
         자사 자료실 또는 저자 깃허브에서 내려받아 학습에 활용해 보세요.<br><br>
-        ▶ 자사 자료실 [<a href="https://drive.google.com/drive/u/0/folders/1FM6uoVG1M1tRtYARdzBjdj9nwUjjViRT">클릭</a>]<br>
-        ▶ 저자 깃허브 [<a href="https://github.com/hongjai-rhee/public">클릭</a>]<br><br>
+        - 자사 자료실 [<a href="https://drive.google.com/drive/u/0/folders/1FM6uoVG1M1tRtYARdzBjdj9nwUjjViRT">클릭</a>]<br>
+        - 저자 깃허브 [<a href="https://github.com/hongjai-rhee/public">클릭</a>]<br><br>
         ※ 용량 문제로 cifar10_data.npz 파일은 자사 자료실에서만 내려받을 수 있습니다.
         `,
       },
@@ -300,7 +300,7 @@ const BOOKS = [
         body: `
         책을 읽으시면서 오탈자나 수정이 필요한 내용을 발견하셨다면,<br>
         다음 먼저 정오표를 확인해 주세요.<br><br>
-        ▶ 정오표 [<a href="https://docs.google.com/spreadsheets/d/1vgBGSq69qNvZrfilzbAlGsBMhrg4-7a3uMJWgZvTkuU/edit?gid=0#gid=0">클릭</a>]
+        - 정오표 [<a href="https://docs.google.com/spreadsheets/d/1vgBGSq69qNvZrfilzbAlGsBMhrg4-7a3uMJWgZvTkuU/edit?gid=0#gid=0">클릭</a>]
         `,
       },
     ],
@@ -336,8 +336,8 @@ const BOOKS = [
         body: `
         책에 수록된 프롬프트와 결과 코드를 제공합니다.<br>
         홈페이지 자료실 또는 저자 깃허브에서 코드를 내려받아 학습에 활용해 보세요.<br><br>
-        ▶ 자료실 링크 <a href="https://drive.google.com/drive/u/0/folders/1KhpLz2rg7eel4M6nt2TFrp38s5IIyQuX?lfhs=2">[클릭]</a><br>
-        ▶ 저자 깃허브 링크 <a href="https://github.com/diatomicC/doit_vibe_coding_lab">[클릭]</a>
+        - 자료실 링크 <a href="https://drive.google.com/drive/u/0/folders/1KhpLz2rg7eel4M6nt2TFrp38s5IIyQuX?lfhs=2">[클릭]</a><br>
+        - 저자 깃허브 링크 <a href="https://github.com/diatomicC/doit_vibe_coding_lab">[클릭]</a>
         `,
       },
       {
@@ -345,7 +345,7 @@ const BOOKS = [
         body: `
         책을 읽다가 오탈자를 발견했거나 확인하고 싶으면<br>
         다음 정오표를 참고해 주세요.<br><br>
-        ▶ 정오표 <a href="https://docs.google.com/spreadsheets/d/1mxhg2cKzjURCXQuZ2AEqYxGs4n_ohlZlvTlji_2inbA/edit?usp=drive_web&amp;ouid=103753163938602688534">[클릭]</a>
+        - 정오표 <a href="https://docs.google.com/spreadsheets/d/1mxhg2cKzjURCXQuZ2AEqYxGs4n_ohlZlvTlji_2inbA/edit?usp=drive_web&amp;ouid=103753163938602688534">[클릭]</a>
         `,
       },
     ],
@@ -358,7 +358,7 @@ const BOOKS = [
         body: `
         책을 읽다가 오탈자를 발견했거나 확인하고 싶으면<br>
         다음 정오표를 참고해 주세요.<br><br>
-        ▶ 정오표 <a href="https://docs.google.com/spreadsheets/d/1P31e4HezEEeoR3_zkDacrRHmfq9mq9qGcmPy0sUc-gM/edit?gid=0#gid=0">[클릭]</a>
+        - 정오표 <a href="https://docs.google.com/spreadsheets/d/1P31e4HezEEeoR3_zkDacrRHmfq9mq9qGcmPy0sUc-gM/edit?gid=0#gid=0">[클릭]</a>
         `,
       },
     ],
@@ -388,9 +388,9 @@ const BOOKS = [
         body: `
         책에 수록된 실습 예제 코드를 제공합니다.<br>
         홈페이지 자료실 또는 저자 깃허브에서 코드를 내려받아 학습에 활용해 보세요.<br><br>
-        ▶ 자료실<br>
+        - 자료실<br>
         링크 [<a href="https://drive.google.com/drive/folders/1DqQAp5pgEPr6vpd31f1W0A_l1x65KaIC">클릭</a>]<br>
-        ▶ 저자 깃허브<br>
+        - 저자 깃허브<br>
         링크 [<a href="https://github.com/parkmaeil/DoItSpringAI">클릭</a>]
         `,
       },
@@ -399,7 +399,7 @@ const BOOKS = [
         body: `
         책을 읽다가 오탈자를 발견했거나 확인하고 싶으면<br>
         다음 정오표를 참고해 주세요.<br><br>
-        ▶ 정오표 [<a href="https://docs.google.com/spreadsheets/d/1GgyEPoVDTwGIipMxwv17P-9MulLsb-sRgczdH0VfhrA/edit?usp=drive_web&amp;ouid=103753163938602688534">클릭</a>]
+        - 정오표 [<a href="https://docs.google.com/spreadsheets/d/1GgyEPoVDTwGIipMxwv17P-9MulLsb-sRgczdH0VfhrA/edit?usp=drive_web&amp;ouid=103753163938602688534">클릭</a>]
         `,
       },
       {
@@ -408,7 +408,7 @@ const BOOKS = [
         지금까지 공부한 내용을 최종 프로젝트로 완성할 수 있도록<br>
         &lt;최종 프로젝트 — 코딩 튜터 AI 에이전트 만들기&gt; PDF를 제공합니다.<br>
         본문 내용을 한 단계 확장해 나만의 AI 서비스를 만들어 보세요!<br><br>
-        ▶ 최종 프로젝트 PDF [<a href="https://drive.google.com/drive/folders/1MhHBq78y35mzalN2TsrVwidUjFdrnkrc">클릭</a>]
+        - 최종 프로젝트 PDF [<a href="https://drive.google.com/drive/folders/1MhHBq78y35mzalN2TsrVwidUjFdrnkrc">클릭</a>]
         `,
       },
     ],
@@ -437,7 +437,7 @@ const BOOKS = [
         body: `
         이 책을 실습하는 데 필요한 실습 파일을 제공합니다.<br>
         자료실에서 내려받아 학습에 활용해 보세요.<br><br>
-        ▶ 자료실 <a href="https://drive.google.com/drive/folders/1G9K7sVric9ikIh7jCtu_wwCEeV73OfYo">[클릭]</a>
+        - 자료실 <a href="https://drive.google.com/drive/folders/1G9K7sVric9ikIh7jCtu_wwCEeV73OfYo">[클릭]</a>
         `,
       },
       {
@@ -445,7 +445,7 @@ const BOOKS = [
         body: `
         책을 읽다가 오탈자를 발견했거나 확인하고 싶으면<br>
         다음 정오표를 참고해 주세요.<br><br>
-        ▶ 정오표 <a href="https://docs.google.com/spreadsheets/d/1i120lezwmiKL6sLK6uHn-SRFyS2sw45SVHwdoclAhTg/edit?gid=0#gid=0">[클릭]</a>
+        - 정오표 <a href="https://docs.google.com/spreadsheets/d/1i120lezwmiKL6sLK6uHn-SRFyS2sw45SVHwdoclAhTg/edit?gid=0#gid=0">[클릭]</a>
         `,
       },
     ],
@@ -470,8 +470,8 @@ const BOOKS = [
         body: `
         책에 수록된 프롬프트와 결과 코드를 제공합니다.<br>
         홈페이지 자료실 또는 저자 깃허브에서 코드를 내려받아 학습에 활용해 보세요.<br><br>
-        ▶ 자료실 링크 <a href="https://drive.google.com/file/d/1-xGiI5hvi41xOh3X7WbDbenGLhdZo5mW/view?usp=drive_link">[클릭]</a><br>
-        ▶ 저자 깃허브 링크 <a href="https://github.com/rollcake86/doit_antigravity_book">[클릭]</a>
+        - 자료실 링크 <a href="https://drive.google.com/file/d/1-xGiI5hvi41xOh3X7WbDbenGLhdZo5mW/view?usp=drive_link">[클릭]</a><br>
+        - 저자 깃허브 링크 <a href="https://github.com/rollcake86/doit_antigravity_book">[클릭]</a>
         `,
       },
       {
@@ -479,7 +479,7 @@ const BOOKS = [
         body: `
         책을 읽다가 오탈자를 발견했거나 확인하고 싶으면<br>
         다음 정오표를 참고해 주세요.<br><br>
-        ▶ 정오표 <a href="https://docs.google.com/spreadsheets/d/18JpemA55hiu9WyWU4rPGK4p7QxjjGJaNXlngqnnXMnY/edit?gid=0#gid=0">[클릭]</a>
+        - 정오표 <a href="https://docs.google.com/spreadsheets/d/18JpemA55hiu9WyWU4rPGK4p7QxjjGJaNXlngqnnXMnY/edit?gid=0#gid=0">[클릭]</a>
         `,
       },
     ],
@@ -557,14 +557,14 @@ const BOOKS = [
         title: "예제 파일",
         body: `
         직접 기록할 수 있는 챗봇 기획 서식을 docx, pdf 파일로 제공합니다.<br>
-        ▶ 챗봇 기획 서식 <a href="https://drive.google.com/drive/folders/1-zK9DwNaNtja7NGKrrIvop5SOLFEMIdH">(링크)</a>
+        - 챗봇 기획 서식 <a href="https://drive.google.com/drive/folders/1-zK9DwNaNtja7NGKrrIvop5SOLFEMIdH">(링크)</a>
         `,
       },
       {
         title: "프롬프트",
         body: `
         실습에 사용된 프롬프트를 복사해서 사용하시려면 링크로 접속하세요!<br>
-        ▶ 프롬프트 <a href="https://docs.google.com/spreadsheets/d/1CzyBtGvRLR1fU91uBvFaEItzTdS-TJHMwozEtiRwd4E/edit?usp=drive_link">(링크)</a>
+        - 프롬프트 <a href="https://docs.google.com/spreadsheets/d/1CzyBtGvRLR1fU91uBvFaEItzTdS-TJHMwozEtiRwd4E/edit?usp=drive_link">(링크)</a>
         `,
       },
       {
@@ -584,8 +584,8 @@ const BOOKS = [
         body: `
         책에 수록된 실습 코드를 제공합니다.<br>
         홈페이지 자료실 또는 저자 블로그를 통해 내려받아 학습에 활용해 보세요.<br><br>
-        ▶ 자료실 [<a href="https://drive.google.com/drive/u/0/folders/1J3uxxKD4qDXDdhVAgr-8JKd54rDBebhs">클릭</a>]<br>
-        ▶ 저자 블로그 1. 실습용 코드 [<a href="https://kkangsnote.tistory.com/263">클릭</a>] 2. 완성 코드 [<a href="https://kkangsnote.tistory.com/262">클릭</a>]
+        - 자료실 [<a href="https://drive.google.com/drive/u/0/folders/1J3uxxKD4qDXDdhVAgr-8JKd54rDBebhs">클릭</a>]<br>
+        - 저자 블로그 1. 실습용 코드 [<a href="https://kkangsnote.tistory.com/263">클릭</a>] 2. 완성 코드 [<a href="https://kkangsnote.tistory.com/262">클릭</a>]
         `,
       },
       {
@@ -593,7 +593,7 @@ const BOOKS = [
         body: `
         책을 읽다가 오탈자를 발견하거나 확인하고 싶으면<br>
         다음 정오표를 확인해 주세요.<br><br>
-        ▶ 정오표 [<a href="https://docs.google.com/spreadsheets/d/10JcRPAMhEzqn2URG6VvJ1sAFM6gkuPvGPGNtqakzRqU/edit?gid=0#gid=0">클릭</a>]
+        - 정오표 [<a href="https://docs.google.com/spreadsheets/d/10JcRPAMhEzqn2URG6VvJ1sAFM6gkuPvGPGNtqakzRqU/edit?gid=0#gid=0">클릭</a>]
         `,
       },
     ],
