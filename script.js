@@ -32,6 +32,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return item;
       }),
     );
+    // 새 이미지가 다 불러와질 때까지 이전 책 이미지가 남아 보이지 않게 비워 둠 (자리 크기는 index.html에서 고정)
+    detailImage.removeAttribute("src");
     detailImage.src = bookFile(book, "입체.png");
     detailImage.alt = `${book.title} 입체 표지`;
   }
@@ -141,11 +143,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // 시리즈 로고를 누르면 그 시리즈 책만 보이게
   for (const button of document.querySelectorAll("[data-series]")) {
     button.addEventListener("click", () => {
-      // 선택된 시리즈 표시(aria-current → 오른쪽 >>>), 전체(이지스퍼블리싱)는 시작 화면이라 표시 안 함
+      // 선택된 시리즈 표시(aria-current → 오른쪽 >>>), 전체(이지스퍼블리싱)도 표시 = 첫 화면은 이지스퍼블리싱 옆 >>>
       document.querySelector('[data-series][aria-current="true"]')?.removeAttribute("aria-current");
       currentSeries = button.dataset.series; // "all"이면 전체
-      if (currentSeries !== "all") button.setAttribute("aria-current", "true");
-      else {
+      button.setAttribute("aria-current", "true");
+      if (currentSeries === "all") {
         // 전체 = 첫 화면: 선택된 책·검색어·상세도 풀기
         search.value = "";
         select(null);
