@@ -143,8 +143,14 @@ const BOOKS = [
       {
         title: "온라인 강의 | 스노클 & AI 활용 교사 업무 경감",
         body: `
-        권의선 선생님이 스노클로 서·논술형 평가와 AI 채점·피드백을, 배상우 선생님이 제미나이로 생기부 교과 세특 초안 만드는 법을 알려 드려요.<br>
-        <a href="https://www.youtube.com/watch?v=JZSmv5pn4Tk">[강의 영상 보기]</a>
+        권의선 선생님이 스노클로 서·논술형 평가와 AI 채점·피드백을, 배상우 선생님이 제미나이로 생기부 교과 세특 초안 만드는 법을 알려 드려요.
+        <iframe class="mt-2 w-full aspect-video" src="https://www.youtube.com/embed/JZSmv5pn4Tk" title="스노클 & AI 활용 교사 업무 경감" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        `,
+      },
+      {
+        title: "온라인 강의 | 구글폼과 구글시트로 학생 기록하기",
+        body: `
+        <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/NTRSXOJ4qX4" title="구글폼과 구글시트로 학생 기록하기" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         `,
       },
     ],
